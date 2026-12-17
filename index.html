@@ -7,6 +7,7 @@
     html.yaan-locked, html.yaan-locked body { overflow: hidden !important; }
   </style>
   <meta charset="UTF-8" />
+  <script>try{if(!localStorage.getItem("yaan_limpieza_1")){["yaan_accounts_db","yaan_deleted_accounts_v1","yaan_active_user","yaan_active_role","yaan_remember","yaan_online_sessions_v1"].forEach(k=>localStorage.removeItem(k));localStorage.setItem("yaan_limpieza_1","1");}}catch(_){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YAAN PC — Panel principal</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -6574,6 +6575,13 @@ window.renderRanking();
 
   function iniciarPresenciaEnVivo(usuario, rol) {
     const canal = sb.channel("yaan-online-room", { config: { presence: { key: usuario } } });
+    setInterval(() => {
+      const e = canal.presenceState();
+      const l = Object.keys(e).map((n, i) => ({ id: "sb_" + i, user: n, role: e[n]?.[0]?.role || "USER", lastSeen: Date.now() }));
+      if (!l.length) return;
+      localStorage.setItem("yaan_online_sessions_v1", JSON.stringify(l));
+      if (typeof window.renderizarCuentasOnline === "function") window.renderizarCuentasOnline(l);
+    }, 4000);
     canal
       .on("presence", { event: "sync" }, () => {
         const estado = canal.presenceState();
@@ -6597,7 +6605,7 @@ window.renderRanking();
     const registerForm = sr.getElementById("registerForm");
     try {
       const r = JSON.parse(localStorage.getItem("yaan_remember") || "null");
-      if (r) { sr.getElementById("loginUser").value = r.u; sr.getElementById("loginPass").value = r.p; sr.getElementById("rememberSession").checked = true; }
+      if (r) { sr.getElementById("loginUser").value = r.u; sr.getElementById("loginPass").value = r.p; sr.getElementById("rememberSession").checked = r.r !== false; }
     } catch (_) {}
 
     if (loginForm) {
@@ -6610,12 +6618,18 @@ window.renderRanking();
 
         const { data, error } = await sb.auth.signInWithPassword({ email: correoDeUsuario(u), password: claveNube(p) });
         if (error || !data.user) {
-          err.textContent = "Usuario o contraseña incorrectos.";
+          err.textContent = error && !/invalid login/i.test(error.message) ? "No se pudo ingresar: " + error.message : "Usuario o contraseña incorrectos.";
           err.style.display = "block";
           return;
         }
 
-        const { data: perf } = await sb.from("perfiles").select("*").eq("id", data.user.id).single();
+        const { data: perf, error: errPerf } = await sb.from("perfiles").select("*").eq("id", data.user.id).single();
+        if (!perf) {
+          await sb.auth.signOut();
+          err.textContent = "No se pudo leer tu perfil: " + (errPerf?.message || "no existe");
+          err.style.display = "block";
+          return;
+        }
         if (perf && perf.rol !== "ADMIN" && perf.rol !== "PERMANENTE" && perf.vence_el && Date.parse(perf.vence_el) <= Date.now()) {
           await sb.auth.signOut();
           err.textContent = "Tu cuenta venció. Contacta al administrador para renovarla.";
@@ -6626,8 +6640,15 @@ window.renderRanking();
         localStorage.setItem("yaan_active_user", perf?.usuario || u);
         localStorage.setItem("yaan_active_role", perf?.rol || "USER");
         try {
-          if (sr.getElementById("rememberSession").checked) localStorage.setItem("yaan_remember", JSON.stringify({ u: u, p: perf && perf.rol !== "ADMIN" ? p : "" }));
-          else localStorage.removeItem("yaan_remember");
+          const recordar = sr.getElementById("rememberSession").checked;
+          localStorage.setItem("yaan_remember", JSON.stringify({ u: u, p: recordar && perf && perf.rol !== "ADMIN" ? p : "", r: recordar }));
+          const nombre = perf?.usuario || u, igual = (x) => String(x).toLowerCase() === nombre.toLowerCase();
+          const lista = JSON.parse(localStorage.getItem("yaan_accounts_db") || "[]").filter(c => !igual(c.user));
+          lista.push({ id: data.user.id, user: nombre, pass: "••••••••", plan: perf?.rol || "USER", expiresAt: perf?.vence_el ? Date.parse(perf.vence_el) : null });
+          localStorage.setItem("yaan_accounts_db", JSON.stringify(lista));
+          const borradas = JSON.parse(localStorage.getItem("yaan_deleted_accounts_v1") || "[]").filter(x => !igual(x));
+          localStorage.setItem("yaan_deleted_accounts_v1", JSON.stringify(borradas));
+          localStorage.removeItem("yaan_session_temp");
         } catch (_) {}
         window.location.reload();
       }, true);
@@ -6702,7 +6723,18 @@ window.renderRanking();
   document.getElementById("btn-cerrar-sesion")?.addEventListener("click", async () => { await sb.auth.signOut(); }, true);
 
   window.addEventListener("DOMContentLoaded", async () => {
+    const { data: { session: viva } } = await sb.auth.getSession();
+    if (!viva && localStorage.getItem("yaan_active_user")) {
+      localStorage.removeItem("yaan_active_user"); localStorage.removeItem("yaan_active_role");
+      window.location.reload(); return;
+    }
     await sincronizarDesdeNube();
+    // Si el rol de la nube difiere del que se dibujó, se vuelve a cargar la página
+    const visto = document.getElementById("rol-usuario-activo")?.textContent.trim().toUpperCase();
+    if (perfilActual && visto && visto !== String(perfilActual.rol).toUpperCase() && sessionStorage.getItem("yaan_rol_recargado") !== perfilActual.rol) {
+      sessionStorage.setItem("yaan_rol_recargado", perfilActual.rol);
+      window.location.reload(); return;
+    }
     const u = localStorage.getItem("yaan_active_user");
     const r = localStorage.getItem("yaan_active_role");
     if (u) iniciarPresenciaEnVivo(u, r);
@@ -6730,10 +6762,30 @@ html:not([data-rol="ADMIN"]) #nav-cuentas,html:not([data-rol="ADMIN"]) #view-cue
 .rk2 .pill{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--c);color:#fff;font-weight:800;white-space:nowrap}
 .rk2 svg{width:100%;min-width:620px;display:block;margin-top:6px}
 .rk2 svg text{fill:currentColor;font-size:11px;font-weight:700;text-anchor:middle}
+html body #rank.rk-collapsed .rk2{display:none!important}
+html body #rank:not(.rk-collapsed) .rk2{padding-top:18px}
+/* Formulación: guía, parámetros y tabla centrados */
+html body #view-formulacion div:has(>#guide-pill-status)>h2{padding-left:14px}
+html body #view-formulacion div:has(>#guide-objetivos-text),html body #view-formulacion div:has(>#guide-candidatos-prot),html body #view-formulacion div:has(>#guide-candidatos-ener){text-align:center}
+html body #view-formulacion div:has(>#sel-especie),html body #view-formulacion div:has(>#sel-etapa),html body #view-formulacion div:has(>#inp-prot-buscada),html body #view-formulacion div:has(>#inp-kilos-total),html body #view-formulacion div:has(>#sel-metodo),html body #view-formulacion div:has(>#sel-cant-insumos){text-align:center}
+html body #view-formulacion div:has(>label)>.yaan-input{text-align:center!important;text-align-last:center}
+html body #view-formulacion table th,html body #view-formulacion table td,html body #view-formulacion table td input{text-align:center!important;vertical-align:middle}
+/* Panel principal */
+#cuenta-vigencia-info,div:has(>#cuenta-vigencia-info){background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+div:has(>#cuenta-vigencia-info)::before,div:has(>#cuenta-vigencia-info)::after{display:none!important}
+html body div:has(>div>#ventas-anual-total-centro),html body .card-prog-teal{background:linear-gradient(135deg,#1f3354,#3a8a8c)!important}
+html body .card-prog-teal h4,html body .card-prog-teal p,html body #ventas-anual-total-centro,html body #ventas-12m-chart{color:#fff!important}
+html body #rank.rk-collapsed{flex-direction:column;justify-content:center;gap:4px;padding:16px 20px}
+html body #rank.rk-collapsed::before{content:"Alimentos con más proteína y energía";font-size:22px;font-weight:600;color:inherit;text-align:center}
+html body #rank.rk-collapsed::after{content:"“Quien conoce sus alimentos, alimenta con acierto.”";font-size:12.5px;font-style:italic;text-align:center;opacity:.75}
+@media(min-width:1024px){.yaan-ancha{grid-column:span 2}}
 </style>
 <script id="yaan-v2-js">
 (function(){
 const $=id=>document.getElementById(id);
+const tarjeta=t=>[...document.querySelectorAll('h3')].find(h=>h.textContent.trim()===t)?.closest('.card-light');
+const ins=tarjeta('Insumos Base'), cos=tarjeta('Costo Promedio');
+if(ins&&cos){ins.previousElementSibling?.classList.add('yaan-ancha');cos.after(ins);cos.style.display='none';}
 const rol=()=>(localStorage.getItem('yaan_active_role')||'').toUpperCase();
 const marcarRol=()=>document.documentElement.dataset.rol=rol(); marcarRol(); setInterval(marcarRol,1500);
 
@@ -6749,8 +6801,9 @@ function pintar(){
   const a=base[sel];
   let graf='';
   if(a){
-    const pts=CAMPOS.map(([k],i)=>{const top=Math.max(1e-9,...listaAlimentos.map(x=>n(x[k])));return [45+i*101,135-n(a[k])/top*105];});
-    graf=`<h3 style="font-weight:800;margin-top:14px">Perfil nutricional de ${E(a.insumo)}</h3><div class="rk2-x"><svg viewBox="0 0 900 170"><polyline fill="none" stroke="var(--c)" stroke-width="3" points="${pts.join(' ')}"/>${pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5" fill="var(--c)"/><text x="${x}" y="${y-10}">${n(a[CAMPOS[i][0]])}</text><text x="${x}" y="160">${CAMPOS[i][1]}</text>`).join('')}</svg></div><small>Cada punto se compara con el valor más alto de tu lista.</small>`;
+    const cs=CAMPOS.filter(([k])=>k!==(P?'em':'prot'));
+    const pts=cs.map(([k],i)=>{const top=Math.max(1e-9,...listaAlimentos.map(x=>n(x[k])));return [55+i*112,135-n(a[k])/top*105];});
+    graf=`<h3 style="font-weight:800;margin-top:14px">Perfil nutricional de ${E(a.insumo)}</h3><div class="rk2-x"><svg viewBox="0 0 900 170"><polyline fill="none" stroke="var(--c)" stroke-width="3" points="${pts.join(' ')}"/>${pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5" fill="var(--c)"/><text x="${x}" y="${y-10}">${n(a[cs[i][0]])}</text><text x="${x}" y="160">${cs[i][1]}</text>`).join('')}</svg></div><small>Cada punto se compara con el valor más alto de tu lista.</small>`;
   }
   box.innerHTML=`<div class="rk2" style="--c:${P?'#e55b5d':'#3a8a8c'}"><div class="rk2-tabs"><button type="button" data-m="prot" class="${P?'on':''}">💪 PROTEICOS</button><button type="button" data-m="em" class="${P?'':'on'}">⚡ ENERGÉTICOS</button></div><div class="rk2-x"><table><tr><th>Ingrediente</th><th>Detalle</th><th>${P?'Aporte de proteína':'Aporte de energía'}</th><th>${P?'% Proteína':'Kcal/kg'}</th></tr>${base.map((x,i)=>`<tr data-i="${i}" class="${i===sel?'sel':''}"><td><b>${E(x.insumo)}</b></td><td>${P?`Aporta proteína para crecimiento y músculo${n(x.lisina)>=1?'; rico en lisina':''}.`:`Aporta energía para la ración${n(x.grasa)>=8?'; alto en grasa':''}.`}</td><td><span class="bar"><i style="width:${n(x[modo])/max*100}%"></i></span></td><td><span class="pill">${P?n(x.prot).toFixed(2)+' %':n(x.em).toLocaleString('en-US')}</span></td></tr>`).join('')}</table></div>${graf}</div>`;
 }
