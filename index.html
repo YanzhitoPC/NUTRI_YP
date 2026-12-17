@@ -2072,13 +2072,13 @@ body.dark-mode #yaan-toast { background-color: #f3f4f6 !important; color: #11182
 <body class="min-h-screen flex flex-col justify-between antialiased">
   <!-- ===== LOGIN (aislado en Shadow DOM para no chocar con los estilos del dashboard) ===== -->
   <div id="yaan-login-host" style="display:none;position:fixed;inset:0;z-index:2147483000;overflow:auto;background:#f4f6f8;"></div>
-  <script type="application/json" id="yaan-login-markup">"<style>    :host {\n      --bg-main: #f7f8f9;\n      --bg-surface: #ffffff;\n      --bg-subtle: #f1f3f5;\n      --border-light: #e2e6ea;\n      --text-primary: #1a202c;\n      --text-secondary: #5a6577;\n      --text-muted: #8893a4;\n      --accent-coral: #e55b5b;\n      --accent-coral-hover: #d14848;\n      --accent-teal: #3a8b8c;\n      --accent-teal-bg: #e7f3f3;\n      --shadow-card: 0 10px 30px rgba(16, 24, 40, 0.06);\n      --shadow-sm: 0 2px 8px rgba(16, 24, 40, 0.04);\n      --radius-lg: 16px;\n      --radius-md: 10px;\n      --radius-sm: 8px;\n    }\n\n    * {\n      box-sizing: border-box;\n      margin: 0;\n      padding: 0;\n      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;\n    }\n\n    .shell {\n      background: radial-gradient(circle at 20% 20%, #ffffff 0%, #f4f6f8 60%, #eef1f4 100%);\n      color: var(--text-primary);\n      min-height: 100vh;\n      overflow-x: hidden;\n      position: relative;\n    }\n\n    /* Decorative subtle geometric right-side art */\n    .bg-decoration {\n      position: fixed;\n      top: 90px;\n      right: 40px;\n      width: 240px;\n      height: 240px;\n      pointer-events: none;\n      opacity: 0.55;\n      z-index: 0;\n    }\n\n    /* Brand Logo Component */\n    .brand {\n      display: flex;\n      align-items: center;\n      gap: 12px;\n      text-decoration: none;\n      color: inherit;\n    }\n\n    .brand-title {\n      font-size: 18px;\n      font-weight: 800;\n      letter-spacing: 0.6px;\n      color: #181c24;\n      line-height: 1.1;\n    }\n\n    .brand-subtitle {\n      font-size: 11.5px;\n      color: var(--text-secondary);\n      margin-top: 2px;\n    }\n\n    /* ==================== LOGIN & REGISTER VIEW ==================== */\n    .auth-wrapper {\n      min-height: 100vh;\n      display: flex;\n      flex-direction: column;\n      justify-content: space-between;\n      padding: 28px 40px;\n      position: relative;\n      z-index: 1;\n    }\n\n    .auth-header {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n    }\n\n    .auth-center {\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      flex: 1;\n      padding: 24px 0;\n    }\n\n    .auth-card {\n      background: var(--bg-surface);\n      width: 100%;\n      max-width: 430px;\n      border-radius: 18px;\n      padding: 34px 36px;\n      box-shadow: var(--shadow-card);\n      border: 1px solid rgba(226, 230, 234, 0.8);\n      text-align: center;\n    }\n\n    .ssl-badge {\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      background: var(--accent-teal-bg);\n      color: var(--accent-teal);\n      border: 1px solid #cbe4e4;\n      padding: 5px 14px;\n      border-radius: 999px;\n      font-size: 12px;\n      font-weight: 600;\n      margin-bottom: 18px;\n    }\n\n    .auth-card h1 {\n      font-size: 25px;\n      font-weight: 700;\n      color: #151922;\n      margin-bottom: 6px;\n    }\n\n    .auth-card p.subtitle {\n      font-size: 13.5px;\n      color: var(--text-secondary);\n      margin-bottom: 24px;\n    }\n\n    .form-group {\n      text-align: left;\n      margin-bottom: 16px;\n    }\n\n    .label-row {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      margin-bottom: 6px;\n    }\n\n    .form-group label {\n      font-size: 13px;\n      font-weight: 600;\n      color: #252b37;\n    }\n\n    .forgot-link {\n      font-size: 12px;\n      color: var(--accent-coral);\n      text-decoration: none;\n      font-weight: 500;\n      cursor: pointer;\n    }\n\n    .forgot-link:hover {\n      text-decoration: underline;\n    }\n\n    .input-box {\n      position: relative;\n      display: flex;\n      align-items: center;\n    }\n\n    .input-box svg {\n      position: absolute;\n      left: 13px;\n      color: var(--text-muted);\n      width: 16px;\n      height: 16px;\n      pointer-events: none;\n    }\n\n    .input-box input,\n    .plain-input,\n    .plain-select {\n      width: 100%;\n      padding: 11px 14px 11px 38px;\n      border: 1px solid #d5dbe3;\n      border-radius: var(--radius-sm);\n      font-size: 13.5px;\n      color: var(--text-primary);\n      background: #fff;\n      transition: border-color 0.2s, box-shadow 0.2s;\n    }\n\n    .plain-input,\n    .plain-select {\n      padding-left: 13px;\n    }\n\n    .input-box input:focus,\n    .plain-input:focus,\n    .plain-select:focus {\n      outline: none;\n      border-color: var(--accent-teal);\n      box-shadow: 0 0 0 3px rgba(58, 139, 140, 0.12);\n    }\n\n    .remember-row {\n      display: flex;\n      align-items: center;\n      gap: 8px;\n      margin: 14px 0 20px;\n      font-size: 13px;\n      color: #374151;\n      text-align: left;\n    }\n\n    .remember-row input[type=\"checkbox\"] {\n      width: 15px;\n      height: 15px;\n      accent-color: var(--accent-coral);\n      cursor: pointer;\n    }\n\n    .btn-primary {\n      width: 100%;\n      background: var(--accent-coral);\n      color: #ffffff;\n      border: none;\n      border-radius: var(--radius-sm);\n      padding: 12px 16px;\n      font-size: 14px;\n      font-weight: 600;\n      cursor: pointer;\n      display: inline-flex;\n      align-items: center;\n      justify-content: center;\n      gap: 8px;\n      transition: background 0.2s, transform 0.1s;\n    }\n\n    .btn-primary:hover {\n      background: var(--accent-coral-hover);\n    }\n\n    .btn-primary:active {\n      transform: scale(0.99);\n    }\n\n    .btn-secondary {\n      width: 100%;\n      background: #ffffff;\n      color: #1f2937;\n      border: 1px solid #d5dbe3;\n      border-radius: var(--radius-sm);\n      padding: 11px 16px;\n      font-size: 14px;\n      font-weight: 600;\n      cursor: pointer;\n      margin-top: 10px;\n      transition: background 0.2s, border-color 0.2s;\n    }\n\n    .btn-secondary:hover {\n      background: #f8fafc;\n      border-color: #b8c2ce;\n    }\n\n    .helper-text {\n      margin-top: 18px;\n      font-size: 12px;\n      color: var(--text-secondary);\n    }\n\n    .demo-hint {\n      margin-top: 14px;\n      padding: 9px 12px;\n      background: #f8fafc;\n      border: 1px dashed #cbd5e1;\n      border-radius: 8px;\n      font-size: 12px;\n      color: #475569;\n    }\n\n    .demo-hint strong {\n      color: #1e293b;\n    }\n\n    .auth-footer {\n      text-align: center;\n      font-size: 12px;\n      color: var(--text-secondary);\n    }\n\n    .alert-box {\n      padding: 10px 12px;\n      border-radius: 8px;\n      font-size: 12.5px;\n      margin-bottom: 14px;\n      text-align: left;\n      display: none;\n    }\n\n    .alert-error {\n      background: #fef2f2;\n      color: #b91c1c;\n      border: 1px solid #fecaca;\n    }\n\n    .alert-success {\n      background: #ecfdf5;\n      color: #047857;\n      border: 1px solid #a7f3d0;\n    }\n\n    /* ==================== DASHBOARD VIEW ==================== */\n    .dashboard-layout {\n      display: none;\n      min-height: 100vh;\n      position: relative;\n      z-index: 1;\n    }\n\n    .sidebar {\n      width: 245px;\n      background: var(--bg-surface);\n      border-right: 1px solid var(--border-light);\n      padding: 24px 16px;\n      display: flex;\n      flex-direction: column;\n      justify-content: space-between;\n      flex-shrink: 0;\n    }\n\n    .sidebar-brand {\n      padding: 0 8px 24px;\n      border-bottom: 1px solid var(--border-light);\n      margin-bottom: 20px;\n    }\n\n    .nav-menu {\n      display: flex;\n      flex-direction: column;\n      gap: 6px;\n    }\n\n    .nav-item {\n      display: flex;\n      align-items: center;\n      gap: 11px;\n      padding: 11px 14px;\n      border-radius: var(--radius-md);\n      font-size: 14px;\n      font-weight: 500;\n      color: var(--text-secondary);\n      background: transparent;\n      border: none;\n      cursor: pointer;\n      text-align: left;\n      transition: all 0.18s;\n      position: relative;\n    }\n\n    .nav-item:hover {\n      background: var(--bg-subtle);\n      color: var(--text-primary);\n    }\n\n    .nav-item.active {\n      background: #fdf2f2;\n      color: var(--accent-coral);\n      font-weight: 600;\n    }\n\n    .nav-item.active::before {\n      content: '';\n      position: absolute;\n      left: -16px;\n      top: 8px;\n      bottom: 8px;\n      width: 4px;\n      background: var(--accent-coral);\n      border-radius: 0 4px 4px 0;\n    }\n\n    .sidebar-footer {\n      border-top: 1px solid var(--border-light);\n      padding-top: 16px;\n    }\n\n    .main-area {\n      flex: 1;\n      padding: 24px 36px 40px;\n      max-width: 1400px;\n    }\n\n    .topbar {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      margin-bottom: 26px;\n      flex-wrap: wrap;\n      gap: 12px;\n    }\n\n    .topbar h2 {\n      font-size: 24px;\n      font-weight: 700;\n      color: #151922;\n    }\n\n    .topbar-right {\n      display: flex;\n      align-items: center;\n      gap: 14px;\n    }\n\n    .user-pill {\n      display: inline-flex;\n      align-items: center;\n      gap: 8px;\n      background: var(--bg-surface);\n      border: 1px solid var(--border-light);\n      padding: 6px 14px;\n      border-radius: 999px;\n      font-size: 13.5px;\n      font-weight: 600;\n      color: var(--text-primary);\n      box-shadow: var(--shadow-sm);\n    }\n\n    /* KPI Cards */\n    .kpi-grid {\n      display: grid;\n      grid-template-columns: repeat(3, 1fr);\n      gap: 20px;\n      margin-bottom: 24px;\n    }\n\n    .card {\n      background: var(--bg-surface);\n      border-radius: var(--radius-lg);\n      padding: 22px 24px;\n      box-shadow: var(--shadow-card);\n      border: 1px solid rgba(226, 230, 234, 0.75);\n    }\n\n    .card-title {\n      font-size: 15px;\n      font-weight: 700;\n      color: #1f2937;\n      margin-bottom: 16px;\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n    }\n\n    .kpi-split {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      gap: 16px;\n    }\n\n    .kpi-divider {\n      width: 1px;\n      height: 44px;\n      background: var(--border-light);\n    }\n\n    .kpi-value {\n      font-size: 26px;\n      font-weight: 800;\n      color: #111827;\n      line-height: 1.15;\n    }\n\n    .kpi-label {\n      font-size: 12.5px;\n      color: var(--text-secondary);\n      margin-top: 4px;\n    }\n\n    /* Main Content Grid */\n    .content-grid {\n      display: grid;\n      grid-template-columns: 370px 1fr;\n      gap: 22px;\n      align-items: start;\n    }\n\n    .table-wrapper {\n      overflow-x: auto;\n    }\n\n    table {\n      width: 100%;\n      border-collapse: collapse;\n      font-size: 13.5px;\n    }\n\n    th {\n      text-align: left;\n      padding: 12px 10px;\n      color: var(--text-secondary);\n      font-weight: 600;\n      border-bottom: 1px solid var(--border-light);\n      white-space: nowrap;\n    }\n\n    td {\n      padding: 13px 10px;\n      border-bottom: 1px solid #f1f3f5;\n      color: #252b37;\n      white-space: nowrap;\n    }\n\n    tr:last-child td {\n      border-bottom: none;\n    }\n\n    tr:hover td {\n      background: #fafbfc;\n    }\n\n    .status-badge {\n      display: inline-block;\n      padding: 4px 10px;\n      border-radius: 6px;\n      font-size: 12px;\n      font-weight: 600;\n    }\n\n    .status-completado {\n      background: var(--accent-teal-bg);\n      color: var(--accent-teal);\n    }\n\n    .status-pendiente {\n      background: #fef3c7;\n      color: #b45309;\n    }\n\n    .status-verificado {\n      background: #eef2ff;\n      color: #4338ca;\n    }\n\n    .amount-cell {\n      font-weight: 700;\n      text-align: right;\n    }\n\n    /* Toast Notification */\n    .toast {\n      position: fixed;\n      bottom: 24px;\n      right: 24px;\n      background: #1e293b;\n      color: #fff;\n      padding: 13px 18px;\n      border-radius: 10px;\n      font-size: 13.5px;\n      font-weight: 500;\n      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);\n      display: none;\n      align-items: center;\n      gap: 10px;\n      z-index: 999;\n    }\n\n    /* Modal for New User Registration */\n    .modal-overlay {\n      position: fixed;\n      inset: 0;\n      background: rgba(15, 23, 42, 0.45);\n      display: none;\n      justify-content: center;\n      align-items: center;\n      padding: 20px;\n      z-index: 50;\n    }\n\n    .modal-card {\n      background: #fff;\n      width: 100%;\n      max-width: 420px;\n      border-radius: 16px;\n      padding: 28px 30px;\n      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);\n    }\n\n    .modal-header {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      margin-bottom: 16px;\n    }\n\n    .modal-header h3 {\n      font-size: 18px;\n      font-weight: 700;\n    }\n\n    .close-btn {\n      background: none;\n      border: none;\n      font-size: 20px;\n      cursor: pointer;\n      color: var(--text-secondary);\n    }\n\n    @media (max-width: 1050px) {\n      .kpi-grid {\n        grid-template-columns: 1fr;\n      }\n      .content-grid {\n        grid-template-columns: 1fr;\n      }\n    }\n\n    @media (max-width: 768px) {\n      .dashboard-layout {\n        flex-direction: column;\n      }\n      .sidebar {\n        width: 100%;\n        border-right: none;\n        border-bottom: 1px solid var(--border-light);\n      }\n      .auth-wrapper {\n        padding: 20px;\n      }\n      .main-area {\n        padding: 20px;\n      }\n    }\n    .alert-fluo {\n      display: none; margin-top: 14px; padding: 13px 14px; border-radius: 10px; text-align: center;\n      font-size: 14px; font-weight: 700; color: #052e1a;\n      background: linear-gradient(135deg, #b9ffd9, #7dffb8); border: 1px solid #34d399;\n      box-shadow: 0 0 0 3px rgba(52,211,153,.28), 0 0 22px rgba(16,255,140,.55);\n      animation: fluoPulse 1.8s ease-in-out infinite;\n    }\n    .alert-fluo strong { font-size: 17px; letter-spacing: .5px; color: #022c1b; word-break: break-all; }\n    @keyframes fluoPulse {\n      0%, 100% { box-shadow: 0 0 0 3px rgba(52,211,153,.28), 0 0 14px rgba(16,255,140,.40); }\n      50%      { box-shadow: 0 0 0 4px rgba(52,211,153,.38), 0 0 28px rgba(16,255,140,.75); }\n    }\n    .modal-card { max-height: 92vh; overflow-y: auto; }\n    @media (max-width: 520px) {\n      .auth-wrapper { padding: 16px; }\n      .auth-card { padding: 26px 20px; }\n      .bg-decoration { display: none; }\n      .brand-title { font-size: 16px; }\n      .auth-footer { font-size: 11px; }\n    }\n    <\/style>\n<div class=\"shell\">\n\n  <\u0021-- Decorative Line-Art SVG on the right -->\n  <svg class=\"bg-decoration\" viewBox=\"0 0 240 240\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n    <circle cx=\"125\" cy=\"115\" r=\"56\" stroke=\"#b9c3ce\" stroke-width=\"1.4\" stroke-dasharray=\"165 65\" />\n    <path d=\"M133 48 A64 64 0 0 1 196 108 L133 108 Z\" stroke=\"#6aa3a4\" stroke-width=\"1.5\" fill=\"rgba(106,163,164,0.04)\" />\n    <polyline points=\"42,62 72,62 100,90\" stroke=\"#b9c3ce\" stroke-width=\"1.4\" />\n    <circle cx=\"100\" cy=\"90\" r=\"3\" fill=\"#b9c3ce\" />\n    <polyline points=\"42,168 72,168 100,140\" stroke=\"#b9c3ce\" stroke-width=\"1.4\" />\n    <circle cx=\"100\" cy=\"140\" r=\"3\" fill=\"#b9c3ce\" />\n    <polyline points=\"222,55 190,55 162,83\" stroke=\"#6aa3a4\" stroke-width=\"1.4\" />\n    <circle cx=\"162\" cy=\"83\" r=\"3\" fill=\"#6aa3a4\" />\n    <\u0021-- Grain / Leaf motif -->\n    <path d=\"M148 182 L195 135\" stroke=\"#b9c3ce\" stroke-width=\"1.4\" />\n    <ellipse cx=\"165\" cy=\"153\" rx=\"10\" ry=\"5\" transform=\"rotate(-45 165 153)\" stroke=\"#b9c3ce\" stroke-width=\"1.3\" />\n    <ellipse cx=\"179\" cy=\"139\" rx=\"10\" ry=\"5\" transform=\"rotate(-45 179 139)\" stroke=\"#b9c3ce\" stroke-width=\"1.3\" />\n    <ellipse cx=\"177\" cy=\"165\" rx=\"10\" ry=\"5\" transform=\"rotate(-45 177 165)\" stroke=\"#b9c3ce\" stroke-width=\"1.3\" />\n    <ellipse cx=\"191\" cy=\"151\" rx=\"10\" ry=\"5\" transform=\"rotate(-45 191 151)\" stroke=\"#b9c3ce\" stroke-width=\"1.3\" />\n  <\/svg>\n  <\u0021-- ==================== 1. LOGIN VIEW ==================== -->\n  <div id=\"loginView\" class=\"auth-wrapper\">\n    <header class=\"auth-header\">\n      <div class=\"brand\">\n        <svg width=\"42\" height=\"42\" viewBox=\"0 0 48 48\" fill=\"none\">\n          <path d=\"M24 6V40\" stroke=\"#d96b6b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n          <path d=\"M16 40H32\" stroke=\"#d96b6b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n          <path d=\"M10 16H38\" stroke=\"#6aa3a4\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n          <path d=\"M10 16L6 27H14L10 16Z\" stroke=\"#6aa3a4\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>\n          <path d=\"M38 16L34 27H42L38 16Z\" stroke=\"#6aa3a4\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>\n          <path d=\"M24 10C26 12 26 15 24 17C22 15 22 12 24 10Z\" fill=\"#d96b6b\"/>\n          <path d=\"M24 18C27 20 27 23 24 25C21 23 21 20 24 18Z\" fill=\"#d96b6b\"/>\n        <\/svg>\n        <div>\n          <div class=\"brand-title\">NUTRI_YP<\/div>\n          <div class=\"brand-subtitle\">Formulaci\u00f3n de Alimentos Balanceados<\/div>\n        <\/div>\n      <\/div>\n    <\/header>\n\n    <main class=\"auth-center\">\n      <div class=\"auth-card\">\n        <div class=\"ssl-badge\">\n          <svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\">\n            <rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/>\n            <path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>\n          <\/svg>\n          Acceso Seguro \u2022 SSL\n        <\/div>\n\n        <h1>Iniciar sesi\u00f3n<\/h1>\n        <p class=\"subtitle\">Ingresa al sistema de formulaci\u00f3n y nutrici\u00f3n<\/p>\n\n        <div id=\"loginError\" class=\"alert-box alert-error\"><\/div>\n\n        <form id=\"loginForm\">\n          <div class=\"form-group\">\n            <div class=\"label-row\">\n              <label for=\"loginUser\">Usuario<\/label>\n            <\/div>\n            <div class=\"input-box\">\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n                <path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/>\n                <circle cx=\"12\" cy=\"7\" r=\"4\"/>\n              <\/svg>\n              <input type=\"text\" id=\"loginUser\" placeholder=\"Ingrese su usuario\" required autocomplete=\"username\" />\n            <\/div>\n          <\/div>\n\n          <div class=\"form-group\">\n            <div class=\"label-row\">\n              <label for=\"loginPass\">Contrase\u00f1a<\/label>\n              <a class=\"forgot-link\" onclick=\"window.__yaanLogin.openForgot()\">\u00bfOlvid\u00f3 su contrase\u00f1a?<\/a>\n            <\/div>\n            <div class=\"input-box\">\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n                <rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/>\n                <path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>\n              <\/svg>\n              <input type=\"password\" id=\"loginPass\" placeholder=\"Ingrese su contrase\u00f1a\" required autocomplete=\"current-password\" />\n            <\/div>\n          <\/div>\n\n          <div class=\"remember-row\">\n            <input type=\"checkbox\" id=\"rememberSession\" checked />\n            <label for=\"rememberSession\">Recordar sesi\u00f3n<\/label>\n          <\/div>\n\n          <button type=\"submit\" class=\"btn-primary\">\n            <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\">\n              <path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/>\n              <polyline points=\"10 17 15 12 10 7\"/>\n              <line x1=\"15\" y1=\"12\" x2=\"3\" y2=\"12\"/>\n            <\/svg>\n            Ingresar al sistema\n          <\/button>\n\n          <button type=\"button\" class=\"btn-secondary\" onclick=\"window.__yaanLogin.openRegister()\">\n            Registrar\n          <\/button>\n        <\/form>\n\n        <p class=\"helper-text\">\u00bfNo tiene cuenta? Solicite acceso al administrador o use Registrar.<\/p>\n\n      <\/div>\n    <\/main>\n\n    <footer class=\"auth-footer\">\n      Plataforma de Nutrici\u00f3n Animal \u2022 Conexi\u00f3n Segura SSL \u2022 \u00a9 2026 NUTRI_YP\n    <\/footer>\n  <\/div>\n\n\n  <div id=\"registerModal\" class=\"modal-overlay\">\n    <div class=\"modal-card\">\n      <div class=\"modal-header\">\n        <h3>Registrar nueva cuenta<\/h3>\n        <button class=\"close-btn\" type=\"button\" onclick=\"window.__yaanLogin.closeRegister()\">&times;<\/button>\n      <\/div>\n      <div id=\"regAlert\" class=\"alert-box\"><\/div>\n      <form id=\"registerForm\">\n        <div class=\"form-group\">\n          <label for=\"regUser\">Nuevo Usuario<\/label>\n          <input type=\"text\" id=\"regUser\" class=\"plain-input\" placeholder=\"Ingrese nombre de usuario\" required autocomplete=\"username\" maxlength=\"40\" />\n        <\/div>\n        <div class=\"form-group\">\n          <label for=\"regPass\">Nueva Contrase\u00f1a<\/label>\n          <input type=\"password\" id=\"regPass\" class=\"plain-input\" placeholder=\"M\u00ednimo 4 caracteres\" required autocomplete=\"new-password\" minlength=\"4\" maxlength=\"60\" />\n        <\/div>\n        <div class=\"form-group\">\n          <label for=\"regCode\">C\u00f3digo de Seguridad<\/label>\n          <input type=\"text\" id=\"regCode\" class=\"plain-input\" placeholder=\"Cree su c\u00f3digo de seguridad\" required autocomplete=\"off\" minlength=\"4\" maxlength=\"30\" />\n          <p class=\"helper-text\" style=\"margin:6px 0 0\">Gu\u00e1rdelo: lo necesitar\u00e1 para recuperar su contrase\u00f1a.<\/p>\n        <\/div>\n        <p class=\"helper-text\" style=\"margin:0 0 14px\">Se crear\u00e1 como <strong>usuario normal<\/strong> (3 d\u00edas de acceso). Para otro plan, contacte al administrador.<\/p>\n        <button type=\"submit\" class=\"btn-primary\">Crear cuenta<\/button>\n      <\/form>\n    <\/div>\n  <\/div>\n\n  <div id=\"forgotModal\" class=\"modal-overlay\">\n    <div class=\"modal-card\">\n      <div class=\"modal-header\">\n        <h3>Recuperar contrase\u00f1a<\/h3>\n        <button class=\"close-btn\" type=\"button\" onclick=\"window.__yaanLogin.closeForgot()\">&times;<\/button>\n      <\/div>\n      <div id=\"forgotAlert\" class=\"alert-box\"><\/div>\n      <form id=\"forgotForm\">\n        <div class=\"form-group\">\n          <label for=\"forgotUser\">Usuario<\/label>\n          <input type=\"text\" id=\"forgotUser\" class=\"plain-input\" placeholder=\"Ingrese su usuario\" required autocomplete=\"username\" maxlength=\"40\" />\n        <\/div>\n        <div class=\"form-group\">\n          <label for=\"forgotCode\">C\u00f3digo de Seguridad<\/label>\n          <input type=\"text\" id=\"forgotCode\" class=\"plain-input\" placeholder=\"Ingrese su c\u00f3digo de seguridad\" required autocomplete=\"off\" maxlength=\"30\" />\n        <\/div>\n        <button type=\"submit\" class=\"btn-primary\">Recuperar contrase\u00f1a<\/button>\n        <div id=\"forgotResult\" class=\"alert-fluo\" role=\"status\" aria-live=\"polite\"><\/div>\n      <\/form>\n    <\/div>\n  <\/div>\n  <div id=\"toast\" class=\"toast\"><\/div>\n\n<\/div>"</script>
+  <script type="application/json" id="yaan-login-markup">"<style>    :host {\n      --bg-main: #f7f8f9;\n      --bg-surface: #ffffff;\n      --bg-subtle: #f1f3f5;\n      --border-light: #e2e6ea;\n      --text-primary: #1a202c;\n      --text-secondary: #5a6577;\n      --text-muted: #8893a4;\n      --accent-coral: #e55b5b;\n      --accent-coral-hover: #d14848;\n      --accent-teal: #3a8b8c;\n      --accent-teal-bg: #e7f3f3;\n      --shadow-card: 0 10px 30px rgba(16, 24, 40, 0.06);\n      --shadow-sm: 0 2px 8px rgba(16, 24, 40, 0.04);\n      --radius-lg: 16px;\n      --radius-md: 10px;\n      --radius-sm: 8px;\n    }\n\n    * {\n      box-sizing: border-box;\n      margin: 0;\n      padding: 0;\n      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;\n    }\n\n    .shell {\n      background: radial-gradient(circle at 20% 20%, #ffffff 0%, #f4f6f8 60%, #eef1f4 100%);\n      color: var(--text-primary);\n      min-height: 100vh;\n      overflow-x: hidden;\n      position: relative;\n    }\n\n    /* Decorative subtle geometric right-side art */\n    .bg-decoration {\n      position: fixed;\n      top: 90px;\n      right: 40px;\n      width: 240px;\n      height: 240px;\n      pointer-events: none;\n      opacity: 0.55;\n      z-index: 0;\n    }\n\n    /* Brand Logo Component */\n    .brand {\n      display: flex;\n      align-items: center;\n      gap: 12px;\n      text-decoration: none;\n      color: inherit;\n    }\n\n    .brand-title {\n      font-size: 18px;\n      font-weight: 800;\n      letter-spacing: 0.6px;\n      color: #181c24;\n      line-height: 1.1;\n    }\n\n    .brand-subtitle {\n      font-size: 11.5px;\n      color: var(--text-secondary);\n      margin-top: 2px;\n    }\n\n    /* ==================== LOGIN & REGISTER VIEW ==================== */\n    .auth-wrapper {\n      min-height: 100vh;\n      display: flex;\n      flex-direction: column;\n      justify-content: space-between;\n      padding: 28px 40px;\n      position: relative;\n      z-index: 1;\n    }\n\n    .auth-header {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n    }\n\n    .auth-center {\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      flex: 1;\n      padding: 24px 0;\n    }\n\n    .auth-card {\n      background: var(--bg-surface);\n      width: 100%;\n      max-width: 430px;\n      border-radius: 18px;\n      padding: 34px 36px;\n      box-shadow: var(--shadow-card);\n      border: 1px solid rgba(226, 230, 234, 0.8);\n      text-align: center;\n    }\n\n    .ssl-badge {\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      background: var(--accent-teal-bg);\n      color: var(--accent-teal);\n      border: 1px solid #cbe4e4;\n      padding: 5px 14px;\n      border-radius: 999px;\n      font-size: 12px;\n      font-weight: 600;\n      margin-bottom: 18px;\n    }\n\n    .auth-card h1 {\n      font-size: 25px;\n      font-weight: 700;\n      color: #151922;\n      margin-bottom: 6px;\n    }\n\n    .auth-card p.subtitle {\n      font-size: 13.5px;\n      color: var(--text-secondary);\n      margin-bottom: 24px;\n    }\n\n    .form-group {\n      text-align: left;\n      margin-bottom: 16px;\n    }\n\n    .label-row {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      margin-bottom: 6px;\n    }\n\n    .form-group label {\n      font-size: 13px;\n      font-weight: 600;\n      color: #252b37;\n    }\n\n    .forgot-link {\n      font-size: 12px;\n      color: var(--accent-coral);\n      text-decoration: none;\n      font-weight: 500;\n      cursor: pointer;\n    }\n\n    .forgot-link:hover {\n      text-decoration: underline;\n    }\n\n    .input-box {\n      position: relative;\n      display: flex;\n      align-items: center;\n    }\n\n    .input-box svg {\n      position: absolute;\n      left: 13px;\n      color: var(--text-muted);\n      width: 16px;\n      height: 16px;\n      pointer-events: none;\n    }\n\n    .input-box input,\n    .plain-input,\n    .plain-select {\n      width: 100%;\n      padding: 11px 14px 11px 38px;\n      border: 1px solid #d5dbe3;\n      border-radius: var(--radius-sm);\n      font-size: 13.5px;\n      color: var(--text-primary);\n      background: #fff;\n      transition: border-color 0.2s, box-shadow 0.2s;\n    }\n\n    .plain-input,\n    .plain-select {\n      padding-left: 13px;\n    }\n\n    .input-box input:focus,\n    .plain-input:focus,\n    .plain-select:focus {\n      outline: none;\n      border-color: var(--accent-teal);\n      box-shadow: 0 0 0 3px rgba(58, 139, 140, 0.12);\n    }\n\n    .remember-row {\n      display: flex;\n      align-items: center;\n      gap: 8px;\n      margin: 14px 0 20px;\n      font-size: 13px;\n      color: #374151;\n      text-align: left;\n    }\n\n    .remember-row input[type=\"checkbox\"] {\n      width: 15px;\n      height: 15px;\n      accent-color: var(--accent-coral);\n      cursor: pointer;\n    }\n\n    .btn-primary {\n      width: 100%;\n      background: var(--accent-coral);\n      color: #ffffff;\n      border: none;\n      border-radius: var(--radius-sm);\n      padding: 12px 16px;\n      font-size: 14px;\n      font-weight: 600;\n      cursor: pointer;\n      display: inline-flex;\n      align-items: center;\n      justify-content: center;\n      gap: 8px;\n      transition: background 0.2s, transform 0.1s;\n    }\n\n    .btn-primary:hover {\n      background: var(--accent-coral-hover);\n    }\n\n    .btn-primary:active {\n      transform: scale(0.99);\n    }\n\n    .btn-secondary {\n      width: 100%;\n      background: #ffffff;\n      color: #1f2937;\n      border: 1px solid #d5dbe3;\n      border-radius: var(--radius-sm);\n      padding: 11px 16px;\n      font-size: 14px;\n      font-weight: 600;\n      cursor: pointer;\n      margin-top: 10px;\n      transition: background 0.2s, border-color 0.2s;\n    }\n\n    .btn-secondary:hover {\n      background: #f8fafc;\n      border-color: #b8c2ce;\n    }\n\n    .helper-text {\n      margin-top: 18px;\n      font-size: 12px;\n      color: var(--text-secondary);\n    }\n\n    .demo-hint {\n      margin-top: 14px;\n      padding: 9px 12px;\n      background: #f8fafc;\n      border: 1px dashed #cbd5e1;\n      border-radius: 8px;\n      font-size: 12px;\n      color: #475569;\n    }\n\n    .demo-hint strong {\n      color: #1e293b;\n    }\n\n    .auth-footer {\n      text-align: center;\n      font-size: 12px;\n      color: var(--text-secondary);\n    }\n\n    .alert-box {\n      padding: 10px 12px;\n      border-radius: 8px;\n      font-size: 12.5px;\n      margin-bottom: 14px;\n      text-align: left;\n      display: none;\n    }\n\n    .alert-error {\n      background: #fef2f2;\n      color: #b91c1c;\n      border: 1px solid #fecaca;\n    }\n\n    .alert-success {\n      background: #ecfdf5;\n      color: #047857;\n      border: 1px solid #a7f3d0;\n    }\n\n    /* ==================== DASHBOARD VIEW ==================== */\n    .dashboard-layout {\n      display: none;\n      min-height: 100vh;\n      position: relative;\n      z-index: 1;\n    }\n\n    .sidebar {\n      width: 245px;\n      background: var(--bg-surface);\n      border-right: 1px solid var(--border-light);\n      padding: 24px 16px;\n      display: flex;\n      flex-direction: column;\n      justify-content: space-between;\n      flex-shrink: 0;\n    }\n\n    .sidebar-brand {\n      padding: 0 8px 24px;\n      border-bottom: 1px solid var(--border-light);\n      margin-bottom: 20px;\n    }\n\n    .nav-menu {\n      display: flex;\n      flex-direction: column;\n      gap: 6px;\n    }\n\n    .nav-item {\n      display: flex;\n      align-items: center;\n      gap: 11px;\n      padding: 11px 14px;\n      border-radius: var(--radius-md);\n      font-size: 14px;\n      font-weight: 500;\n      color: var(--text-secondary);\n      background: transparent;\n      border: none;\n      cursor: pointer;\n      text-align: left;\n      transition: all 0.18s;\n      position: relative;\n    }\n\n    .nav-item:hover {\n      background: var(--bg-subtle);\n      color: var(--text-primary);\n    }\n\n    .nav-item.active {\n      background: #fdf2f2;\n      color: var(--accent-coral);\n      font-weight: 600;\n    }\n\n    .nav-item.active::before {\n      content: '';\n      position: absolute;\n      left: -16px;\n      top: 8px;\n      bottom: 8px;\n      width: 4px;\n      background: var(--accent-coral);\n      border-radius: 0 4px 4px 0;\n    }\n\n    .sidebar-footer {\n      border-top: 1px solid var(--border-light);\n      padding-top: 16px;\n    }\n\n    .main-area {\n      flex: 1;\n      padding: 24px 36px 40px;\n      max-width: 1400px;\n    }\n\n    .topbar {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      margin-bottom: 26px;\n      flex-wrap: wrap;\n      gap: 12px;\n    }\n\n    .topbar h2 {\n      font-size: 24px;\n      font-weight: 700;\n      color: #151922;\n    }\n\n    .topbar-right {\n      display: flex;\n      align-items: center;\n      gap: 14px;\n    }\n\n    .user-pill {\n      display: inline-flex;\n      align-items: center;\n      gap: 8px;\n      background: var(--bg-surface);\n      border: 1px solid var(--border-light);\n      padding: 6px 14px;\n      border-radius: 999px;\n      font-size: 13.5px;\n      font-weight: 600;\n      color: var(--text-primary);\n      box-shadow: var(--shadow-sm);\n    }\n\n    /* KPI Cards */\n    .kpi-grid {\n      display: grid;\n      grid-template-columns: repeat(3, 1fr);\n      gap: 20px;\n      margin-bottom: 24px;\n    }\n\n    .card {\n      background: var(--bg-surface);\n      border-radius: var(--radius-lg);\n      padding: 22px 24px;\n      box-shadow: var(--shadow-card);\n      border: 1px solid rgba(226, 230, 234, 0.75);\n    }\n\n    .card-title {\n      font-size: 15px;\n      font-weight: 700;\n      color: #1f2937;\n      margin-bottom: 16px;\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n    }\n\n    .kpi-split {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      gap: 16px;\n    }\n\n    .kpi-divider {\n      width: 1px;\n      height: 44px;\n      background: var(--border-light);\n    }\n\n    .kpi-value {\n      font-size: 26px;\n      font-weight: 800;\n      color: #111827;\n      line-height: 1.15;\n    }\n\n    .kpi-label {\n      font-size: 12.5px;\n      color: var(--text-secondary);\n      margin-top: 4px;\n    }\n\n    /* Main Content Grid */\n    .content-grid {\n      display: grid;\n      grid-template-columns: 370px 1fr;\n      gap: 22px;\n      align-items: start;\n    }\n\n    .table-wrapper {\n      overflow-x: auto;\n    }\n\n    table {\n      width: 100%;\n      border-collapse: collapse;\n      font-size: 13.5px;\n    }\n\n    th {\n      text-align: left;\n      padding: 12px 10px;\n      color: var(--text-secondary);\n      font-weight: 600;\n      border-bottom: 1px solid var(--border-light);\n      white-space: nowrap;\n    }\n\n    td {\n      padding: 13px 10px;\n      border-bottom: 1px solid #f1f3f5;\n      color: #252b37;\n      white-space: nowrap;\n    }\n\n    tr:last-child td {\n      border-bottom: none;\n    }\n\n    tr:hover td {\n      background: #fafbfc;\n    }\n\n    .status-badge {\n      display: inline-block;\n      padding: 4px 10px;\n      border-radius: 6px;\n      font-size: 12px;\n      font-weight: 600;\n    }\n\n    .status-completado {\n      background: var(--accent-teal-bg);\n      color: var(--accent-teal);\n    }\n\n    .status-pendiente {\n      background: #fef3c7;\n      color: #b45309;\n    }\n\n    .status-verificado {\n      background: #eef2ff;\n      color: #4338ca;\n    }\n\n    .amount-cell {\n      font-weight: 700;\n      text-align: right;\n    }\n\n    /* Toast Notification */\n    .toast {\n      position: fixed;\n      bottom: 24px;\n      right: 24px;\n      background: #1e293b;\n      color: #fff;\n      padding: 13px 18px;\n      border-radius: 10px;\n      font-size: 13.5px;\n      font-weight: 500;\n      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);\n      display: none;\n      align-items: center;\n      gap: 10px;\n      z-index: 999;\n    }\n\n    /* Modal for New User Registration */\n    .modal-overlay {\n      position: fixed;\n      inset: 0;\n      background: rgba(15, 23, 42, 0.45);\n      display: none;\n      justify-content: center;\n      align-items: center;\n      padding: 20px;\n      z-index: 50;\n    }\n\n    .modal-card {\n      background: #fff;\n      width: 100%;\n      max-width: 420px;\n      border-radius: 16px;\n      padding: 28px 30px;\n      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);\n    }\n\n    .modal-header {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      margin-bottom: 16px;\n    }\n\n    .modal-header h3 {\n      font-size: 18px;\n      font-weight: 700;\n    }\n\n    .close-btn {\n      background: none;\n      border: none;\n      font-size: 20px;\n      cursor: pointer;\n      color: var(--text-secondary);\n    }\n\n    @media (max-width: 1050px) {\n      .kpi-grid {\n        grid-template-columns: 1fr;\n      }\n      .content-grid {\n        grid-template-columns: 1fr;\n      }\n    }\n\n    @media (max-width: 768px) {\n      .dashboard-layout {\n        flex-direction: column;\n      }\n      .sidebar {\n        width: 100%;\n        border-right: none;\n        border-bottom: 1px solid var(--border-light);\n      }\n      .auth-wrapper {\n        padding: 20px;\n      }\n      .main-area {\n        padding: 20px;\n      }\n    }\n    .alert-fluo {\n      display: none; margin-top: 14px; padding: 13px 14px; border-radius: 10px; text-align: center;\n      font-size: 14px; font-weight: 700; color: #052e1a;\n      background: linear-gradient(135deg, #b9ffd9, #7dffb8); border: 1px solid #34d399;\n      box-shadow: 0 0 0 3px rgba(52,211,153,.28), 0 0 22px rgba(16,255,140,.55);\n      animation: fluoPulse 1.8s ease-in-out infinite;\n    }\n    .alert-fluo strong { font-size: 17px; letter-spacing: .5px; color: #022c1b; word-break: break-all; }\n    @keyframes fluoPulse {\n      0%, 100% { box-shadow: 0 0 0 3px rgba(52,211,153,.28), 0 0 14px rgba(16,255,140,.40); }\n      50%      { box-shadow: 0 0 0 4px rgba(52,211,153,.38), 0 0 28px rgba(16,255,140,.75); }\n    }\n    .modal-card { max-height: 92vh; overflow-y: auto; }\n    @media (max-width: 520px) {\n      .auth-wrapper { padding: 16px; }\n      .auth-card { padding: 26px 20px; }\n      .bg-decoration { display: none; }\n      .brand-title { font-size: 16px; }\n      .auth-footer { font-size: 11px; }\n    }\n    <\/style>\n<div class=\"shell\">\n\n  <!-- Decorative Line-Art SVG on the right -->\n  <svg class=\"bg-decoration\" viewBox=\"0 0 240 240\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n    <circle cx=\"125\" cy=\"115\" r=\"56\" stroke=\"#b9c3ce\" stroke-width=\"1.4\" stroke-dasharray=\"165 65\" />\n    <path d=\"M133 48 A64 64 0 0 1 196 108 L133 108 Z\" stroke=\"#6aa3a4\" stroke-width=\"1.5\" fill=\"rgba(106,163,164,0.04)\" />\n    <polyline points=\"42,62 72,62 100,90\" stroke=\"#b9c3ce\" stroke-width=\"1.4\" />\n    <circle cx=\"100\" cy=\"90\" r=\"3\" fill=\"#b9c3ce\" />\n    <polyline points=\"42,168 72,168 100,140\" stroke=\"#b9c3ce\" stroke-width=\"1.4\" />\n    <circle cx=\"100\" cy=\"140\" r=\"3\" fill=\"#b9c3ce\" />\n    <polyline points=\"222,55 190,55 162,83\" stroke=\"#6aa3a4\" stroke-width=\"1.4\" />\n    <circle cx=\"162\" cy=\"83\" r=\"3\" fill=\"#6aa3a4\" />\n    <!-- Grain / Leaf motif -->\n    <path d=\"M148 182 L195 135\" stroke=\"#b9c3ce\" stroke-width=\"1.4\" />\n    <ellipse cx=\"165\" cy=\"153\" rx=\"10\" ry=\"5\" transform=\"rotate(-45 165 153)\" stroke=\"#b9c3ce\" stroke-width=\"1.3\" />\n    <ellipse cx=\"179\" cy=\"139\" rx=\"10\" ry=\"5\" transform=\"rotate(-45 179 139)\" stroke=\"#b9c3ce\" stroke-width=\"1.3\" />\n    <ellipse cx=\"177\" cy=\"165\" rx=\"10\" ry=\"5\" transform=\"rotate(-45 177 165)\" stroke=\"#b9c3ce\" stroke-width=\"1.3\" />\n    <ellipse cx=\"191\" cy=\"151\" rx=\"10\" ry=\"5\" transform=\"rotate(-45 191 151)\" stroke=\"#b9c3ce\" stroke-width=\"1.3\" />\n  <\/svg>\n  <!-- ==================== 1. LOGIN VIEW ==================== -->\n  <div id=\"loginView\" class=\"auth-wrapper\">\n    <header class=\"auth-header\">\n      <div class=\"brand\">\n        <svg width=\"42\" height=\"42\" viewBox=\"0 0 48 48\" fill=\"none\">\n          <path d=\"M24 6V40\" stroke=\"#d96b6b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n          <path d=\"M16 40H32\" stroke=\"#d96b6b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n          <path d=\"M10 16H38\" stroke=\"#6aa3a4\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n          <path d=\"M10 16L6 27H14L10 16Z\" stroke=\"#6aa3a4\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>\n          <path d=\"M38 16L34 27H42L38 16Z\" stroke=\"#6aa3a4\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>\n          <path d=\"M24 10C26 12 26 15 24 17C22 15 22 12 24 10Z\" fill=\"#d96b6b\"/>\n          <path d=\"M24 18C27 20 27 23 24 25C21 23 21 20 24 18Z\" fill=\"#d96b6b\"/>\n        <\/svg>\n        <div>\n          <div class=\"brand-title\">NUTRI_YP<\/div>\n          <div class=\"brand-subtitle\">Formulaci\u00f3n de Alimentos Balanceados<\/div>\n        <\/div>\n      <\/div>\n    <\/header>\n\n    <main class=\"auth-center\">\n      <div class=\"auth-card\">\n        <div class=\"ssl-badge\">\n          <svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\">\n            <rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/>\n            <path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>\n          <\/svg>\n          Acceso Seguro \u2022 SSL\n        <\/div>\n\n        <h1>Iniciar sesi\u00f3n<\/h1>\n        <p class=\"subtitle\">Ingresa al sistema de formulaci\u00f3n y nutrici\u00f3n<\/p>\n\n        <div id=\"loginError\" class=\"alert-box alert-error\"><\/div>\n\n        <form id=\"loginForm\">\n          <div class=\"form-group\">\n            <div class=\"label-row\">\n              <label for=\"loginUser\">Usuario<\/label>\n            <\/div>\n            <div class=\"input-box\">\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n                <path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/>\n                <circle cx=\"12\" cy=\"7\" r=\"4\"/>\n              <\/svg>\n              <input type=\"text\" id=\"loginUser\" placeholder=\"Ingrese su usuario\" required autocomplete=\"username\" />\n            <\/div>\n          <\/div>\n\n          <div class=\"form-group\">\n            <div class=\"label-row\">\n              <label for=\"loginPass\">Contrase\u00f1a<\/label>\n              <a class=\"forgot-link\" onclick=\"window.__yaanLogin.openForgot()\">\u00bfOlvid\u00f3 su contrase\u00f1a?<\/a>\n            <\/div>\n            <div class=\"input-box\">\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n                <rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/>\n                <path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>\n              <\/svg>\n              <input type=\"password\" id=\"loginPass\" placeholder=\"Ingrese su contrase\u00f1a\" required autocomplete=\"current-password\" />\n            <\/div>\n          <\/div>\n\n          <div class=\"remember-row\">\n            <input type=\"checkbox\" id=\"rememberSession\" checked />\n            <label for=\"rememberSession\">Recordar sesi\u00f3n<\/label>\n          <\/div>\n\n          <button type=\"submit\" class=\"btn-primary\">\n            <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\">\n              <path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/>\n              <polyline points=\"10 17 15 12 10 7\"/>\n              <line x1=\"15\" y1=\"12\" x2=\"3\" y2=\"12\"/>\n            <\/svg>\n            Ingresar al sistema\n          <\/button>\n\n          <button type=\"button\" class=\"btn-secondary\" onclick=\"window.__yaanLogin.openRegister()\">\n            Registrar\n          <\/button>\n        <\/form>\n\n        <p class=\"helper-text\">\u00bfNo tiene cuenta? Solicite acceso al administrador o use Registrar.<\/p>\n\n      <\/div>\n    <\/main>\n\n    <footer class=\"auth-footer\">\n      Plataforma de Nutrici\u00f3n Animal \u2022 Conexi\u00f3n Segura SSL \u2022 \u00a9 2026 NUTRI_YP\n    <\/footer>\n  <\/div>\n\n\n  <div id=\"registerModal\" class=\"modal-overlay\">\n    <div class=\"modal-card\">\n      <div class=\"modal-header\">\n        <h3>Registrar nueva cuenta<\/h3>\n        <button class=\"close-btn\" type=\"button\" onclick=\"window.__yaanLogin.closeRegister()\">&times;<\/button>\n      <\/div>\n      <div id=\"regAlert\" class=\"alert-box\"><\/div>\n      <form id=\"registerForm\">\n        <div class=\"form-group\">\n          <label for=\"regUser\">Nuevo Usuario<\/label>\n          <input type=\"text\" id=\"regUser\" class=\"plain-input\" placeholder=\"Ingrese nombre de usuario\" required autocomplete=\"username\" maxlength=\"40\" />\n        <\/div>\n        <div class=\"form-group\">\n          <label for=\"regPass\">Ingresar Contrase\u00f1a<\/label>\n          <input type=\"password\" id=\"regPass\" class=\"plain-input\" placeholder=\"M\u00ednimo 3 caracteres\" required autocomplete=\"new-password\" minlength=\"3\" maxlength=\"60\" />\n        <\/div>\n        <div class=\"form-group\">\n          <label for=\"regCode\">C\u00f3digo de Seguridad<\/label>\n          <input type=\"text\" id=\"regCode\" class=\"plain-input\" placeholder=\"Cree su c\u00f3digo de seguridad\" required autocomplete=\"off\" minlength=\"4\" maxlength=\"30\" />\n          <p class=\"helper-text\" style=\"margin:6px 0 0\">Gu\u00e1rdelo: lo necesitar\u00e1 para recuperar su contrase\u00f1a.<\/p>\n        <\/div>\n        <p class=\"helper-text\" style=\"margin:0 0 14px\">Se crear\u00e1 como <strong>usuario normal<\/strong> (3 d\u00edas de acceso). Para otro plan, contacte al administrador.<\/p>\n        <button type=\"submit\" class=\"btn-primary\">Crear cuenta<\/button>\n      <\/form>\n    <\/div>\n  <\/div>\n\n  <div id=\"forgotModal\" class=\"modal-overlay\">\n    <div class=\"modal-card\">\n      <div class=\"modal-header\">\n        <h3>Recuperar contrase\u00f1a<\/h3>\n        <button class=\"close-btn\" type=\"button\" onclick=\"window.__yaanLogin.closeForgot()\">&times;<\/button>\n      <\/div>\n      <div id=\"forgotAlert\" class=\"alert-box\"><\/div>\n      <form id=\"forgotForm\">\n        <div class=\"form-group\">\n          <label for=\"forgotUser\">Usuario<\/label>\n          <input type=\"text\" id=\"forgotUser\" class=\"plain-input\" placeholder=\"Ingrese su usuario\" required autocomplete=\"username\" maxlength=\"40\" />\n        <\/div>\n        <div class=\"form-group\">\n          <label for=\"forgotCode\">C\u00f3digo de Seguridad<\/label>\n          <input type=\"text\" id=\"forgotCode\" class=\"plain-input\" placeholder=\"Ingrese su c\u00f3digo de seguridad\" required autocomplete=\"off\" maxlength=\"30\" />\n        <\/div>\n        <button type=\"submit\" class=\"btn-primary\">Recuperar contrase\u00f1a<\/button>\n        <div id=\"forgotResult\" class=\"alert-fluo\" role=\"status\" aria-live=\"polite\"><\/div>\n      <\/form>\n    <\/div>\n  <\/div>\n  <div id=\"toast\" class=\"toast\"><\/div>\n\n<\/div>"</script>
   <script>
 (function () {
   "use strict";
   var KEYS = { CUENTAS: "yaan_accounts_db", ELIMINADAS: "yaan_deleted_accounts_v1",
                ACTIVE_USER: "yaan_active_user", ACTIVE_ROLE: "yaan_active_role", TEMP_FLAG: "yaan_session_temp" };
-  var ADMIN_DEFAULT = { user: "Admin", pass: "Cataleya", plan: "ADMIN", expiresAt: null };
+  var ADMIN_DEFAULT = { user: "Admin", pass: "", plan: "ADMIN", expiresAt: null };
   var DIAS_USER = 3;
 
   function normalizarPlan(p) {
@@ -2198,7 +2198,7 @@ body.dark-mode #yaan-toast { background-color: #f3f4f6 !important; color: #11182
     e.preventDefault();
     var u = $("loginUser").value.trim(), p = $("loginPass").value, err = $("loginError");
     var lista = cargarCuentas();
-    var c = lista.find(function (x) { return x.user.toLowerCase() === u.toLowerCase() && (String(x.pass) === p || String(x.pass).trim() === p.trim()); });
+    var c = lista.find(function (x) { return x.user.toLowerCase() === u.toLowerCase() && !!x.pass && (String(x.pass) === p || String(x.pass).trim() === p.trim()); });
     if (!c) { err.textContent = "Usuario o contraseña incorrectos."; err.style.display = "block"; return; }
     if (vencida(c)) { err.textContent = "Tu cuenta venció. Contacta al administrador para renovarla."; err.style.display = "block"; return; }
     err.style.display = "none";
@@ -2211,7 +2211,7 @@ body.dark-mode #yaan-toast { background-color: #f3f4f6 !important; color: #11182
     var user = $("regUser").value.trim(), pass = $("regPass").value, codigo = $("regCode").value.trim(), box = $("regAlert");
     function fail(m) { box.className = "alert-box alert-error"; box.textContent = m; box.style.display = "block"; }
     if (!user) return fail("Ingrese un nombre de usuario.");
-    if (pass.length < 4) return fail("La contraseña debe tener al menos 4 caracteres.");
+    if (pass.length < 3) return fail("La contraseña debe tener al menos 3 caracteres.");
     if (codigo.length < 4) return fail("El código de seguridad debe tener al menos 4 caracteres.");
     var lista = cargarCuentas();
     if (lista.some(function (c) { return c.user.toLowerCase() === user.toLowerCase(); })) return fail("Ese nombre de usuario ya existe.");
@@ -3737,7 +3737,7 @@ body.dark-mode #yaan-toast { background-color: #f3f4f6 !important; color: #11182
       // Solo existe una cuenta administradora ("Admin"). Si no hay ninguna se crea esa,
       // y ya no se agrega otra con el nombre del usuario activo.
       if (!cuentas.some(c => normalizarPlanCuenta(c.plan) === "ADMIN")) {
-        cuentas.unshift({ user: "Admin", pass: "admin", plan: "ADMIN", expiresAt: null });
+        cuentas.unshift({ user: "Admin", pass: "", plan: "ADMIN", expiresAt: null });
       }
 
       // Un usuario aparece una sola vez. Se conserva el primer registro encontrado
@@ -6428,7 +6428,7 @@ body.dark-mode #yaan-toast { background-color: #f3f4f6 !important; color: #11182
     sincronizarPanelConDatosYaan(true);
     const savedTab = localStorage.getItem(STORAGE_KEYS.ACTIVE_TAB);
     if (savedTab && TAB_VIEWS[savedTab] && savedTab !== "Panel principal") {
-      activarPestana(savedTab);
+      activarPestana("Panel principal");
     }
   </script>
 <div id="podio-modal" class="podio-modal" role="dialog" aria-modal="true" aria-labelledby="podio-anio">
@@ -6512,6 +6512,294 @@ window.renderRanking=function(){
 window.renderRanking();
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+</script>
+<script>
+(function () {
+  "use strict";
+  const SUPABASE_URL = "https://qwxrkvetxaewmwccasbl.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_k-1BvUOw2LiGU_7iFucX9w_b-eVaI8n";
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+  const claveNube = (p) => p.length >= 3 && p.length < 6 ? p + "#yaan#" : p;
+  const correoDeUsuario = (u) => {
+    const limpio = String(u || "").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "_");
+    return `${limpio}@yaanpc.local`;
+  };
+
+  let sesionActual = null;
+  let perfilActual = null;
+
+  async function sincronizarDesdeNube() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return;
+    sesionActual = session;
+
+    const { data: miPerfil } = await sb.from("perfiles").select("*").eq("id", session.user.id).single();
+    if (miPerfil) {
+      perfilActual = miPerfil;
+      localStorage.setItem("yaan_active_user", miPerfil.usuario);
+      localStorage.setItem("yaan_active_role", miPerfil.rol);
+    }
+
+    const { data: perfiles } = await sb.from("perfiles").select("*").order("creado_el", { ascending: true });
+    if (Array.isArray(perfiles) && perfiles.length > 0) {
+      const formateadas = perfiles.map(p => ({
+        id: p.id, user: p.usuario, pass: "••••••••", plan: p.rol,
+        expiresAt: p.vence_el ? Date.parse(p.vence_el) : null
+      }));
+      localStorage.setItem("yaan_accounts_db", JSON.stringify(formateadas));
+    }
+
+    const { data: movs } = await sb.from("movimientos").select("*").order("creado_el", { ascending: false });
+    if (Array.isArray(movs)) {
+      const vigentes = [], anuladas = [];
+      movs.forEach(m => {
+        const item = Object.assign({}, m.datos, {
+          sb_id: m.id,
+          cliente: m.datos.cliente || m.usuario_nombre,
+          usuario_creador: m.usuario_nombre
+        });
+        if (m.tipo === "anulacion" || item.estado === "ANULADA") anuladas.push(item);
+        else if (m.tipo === "boleta") vigentes.push(item);
+      });
+      localStorage.setItem("yaan_print_history_v1", JSON.stringify(vigentes));
+      localStorage.setItem("yaan_print_history_voided_v1", JSON.stringify(anuladas));
+    }
+
+    if (typeof window.sincronizarPanelConDatosYaan === "function") window.sincronizarPanelConDatosYaan();
+    if (typeof window.renderizarCuentas === "function") window.renderizarCuentas();
+    if (typeof window.renderizarHistorialVentas === "function") window.renderizarHistorialVentas();
+  }
+
+  function iniciarPresenciaEnVivo(usuario, rol) {
+    const canal = sb.channel("yaan-online-room", { config: { presence: { key: usuario } } });
+    canal
+      .on("presence", { event: "sync" }, () => {
+        const estado = canal.presenceState();
+        const conectados = Object.keys(estado).map((u, idx) => ({
+          id: "sb_" + idx, user: u, role: estado[u]?.[0]?.role || "USER", lastSeen: Date.now()
+        }));
+        localStorage.setItem("yaan_online_sessions_v1", JSON.stringify(conectados));
+        if (typeof window.renderizarCuentasOnline === "function") window.renderizarCuentasOnline(conectados);
+      })
+      .subscribe(async (status) => {
+        if (status === "SUBSCRIBED") {
+          await canal.track({ user: usuario, role: rol, online_at: new Date().toISOString() });
+        }
+      });
+  }
+
+  const host = document.getElementById("yaan-login-host");
+  if (host && host.shadowRoot) {
+    const sr = host.shadowRoot;
+    const loginForm = sr.getElementById("loginForm");
+    const registerForm = sr.getElementById("registerForm");
+    try {
+      const r = JSON.parse(localStorage.getItem("yaan_remember") || "null");
+      if (r) { sr.getElementById("loginUser").value = r.u; sr.getElementById("loginPass").value = r.p; sr.getElementById("rememberSession").checked = true; }
+    } catch (_) {}
+
+    if (loginForm) {
+      loginForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const u = sr.getElementById("loginUser").value.trim();
+        const p = sr.getElementById("loginPass").value;
+        const err = sr.getElementById("loginError");
+
+        const { data, error } = await sb.auth.signInWithPassword({ email: correoDeUsuario(u), password: claveNube(p) });
+        if (error || !data.user) {
+          err.textContent = "Usuario o contraseña incorrectos.";
+          err.style.display = "block";
+          return;
+        }
+
+        const { data: perf } = await sb.from("perfiles").select("*").eq("id", data.user.id).single();
+        if (perf && perf.rol !== "ADMIN" && perf.rol !== "PERMANENTE" && perf.vence_el && Date.parse(perf.vence_el) <= Date.now()) {
+          await sb.auth.signOut();
+          err.textContent = "Tu cuenta venció. Contacta al administrador para renovarla.";
+          err.style.display = "block";
+          return;
+        }
+
+        localStorage.setItem("yaan_active_user", perf?.usuario || u);
+        localStorage.setItem("yaan_active_role", perf?.rol || "USER");
+        try {
+          if (sr.getElementById("rememberSession").checked) localStorage.setItem("yaan_remember", JSON.stringify({ u: u, p: perf && perf.rol !== "ADMIN" ? p : "" }));
+          else localStorage.removeItem("yaan_remember");
+        } catch (_) {}
+        window.location.reload();
+      }, true);
+    }
+
+    if (registerForm) {
+      registerForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const user = sr.getElementById("regUser").value.trim();
+        const pass = sr.getElementById("regPass").value;
+        const box = sr.getElementById("regAlert");
+
+        if (pass.length < 3) {
+          box.className = "alert-box alert-error";
+          box.textContent = "La contraseña debe tener al menos 3 caracteres.";
+          box.style.display = "block";
+          return;
+        }
+
+        const { error } = await sb.auth.signUp({
+          email: correoDeUsuario(user), password: claveNube(pass), options: { data: { usuario: user } }
+        });
+
+        if (error) {
+          box.className = "alert-box alert-error";
+          box.textContent = "Ese usuario ya existe o hubo un error al registrar.";
+          box.style.display = "block";
+          return;
+        }
+
+        box.className = "alert-box alert-success";
+        box.textContent = `Cuenta "${user}" registrada en la nube. Ya puedes ingresar.`;
+        box.style.display = "block";
+        sr.getElementById("loginUser").value = user;
+        sr.getElementById("loginPass").value = pass;
+        setTimeout(() => { if (window.__yaanLogin) window.__yaanLogin.closeRegister(); }, 1000);
+      }, true);
+    }
+  }
+
+  const origConfirmar = window.confirmarClienteImpresion;
+  if (typeof origConfirmar === "function") {
+    window.confirmarClienteImpresion = async function () {
+      const cliente = (document.getElementById("inp-cliente-boleta")?.value || "").trim().toUpperCase();
+      origConfirmar();
+      if (cliente && sesionActual && perfilActual) {
+        const ventas = JSON.parse(localStorage.getItem("yaan_print_history_v1") || "[]");
+        const ultima = ventas[0];
+        if (ultima) {
+          await sb.from("movimientos").insert({
+            user_id: sesionActual.user.id, usuario_nombre: perfilActual.usuario, tipo: "boleta", datos: ultima
+          });
+        }
+      }
+    };
+  }
+
+  const origCambiarPlan = window.cambiarPlanCuenta;
+  window.cambiarPlanCuenta = async function (index, nuevoPlan) {
+    const cuentas = JSON.parse(localStorage.getItem("yaan_accounts_db") || "[]");
+    const cta = cuentas[index];
+    if (origCambiarPlan) origCambiarPlan(index, nuevoPlan);
+    if (cta && cta.id) {
+      const dias = nuevoPlan === "VIP" ? 30 : 3;
+      const vence = (nuevoPlan === "PERMANENTE" || nuevoPlan === "ADMIN") ? null : new Date(Date.now() + dias * 86400000).toISOString();
+      await sb.from("perfiles").update({ rol: nuevoPlan, vence_el: vence }).eq("id", cta.id);
+      sincronizarDesdeNube();
+    }
+  };
+
+  document.getElementById("btn-cerrar-sesion")?.addEventListener("click", async () => { await sb.auth.signOut(); }, true);
+
+  window.addEventListener("DOMContentLoaded", async () => {
+    await sincronizarDesdeNube();
+    const u = localStorage.getItem("yaan_active_user");
+    const r = localStorage.getItem("yaan_active_role");
+    if (u) iniciarPresenciaEnVivo(u, r);
+
+    sb.channel("yaan-db-changes")
+      .on("postgres_changes", { event: "*", schema: "public", table: "perfiles" }, () => sincronizarDesdeNube())
+      .on("postgres_changes", { event: "*", schema: "public", table: "movimientos" }, () => sincronizarDesdeNube())
+      .subscribe();
+  });
+})();
+</script>
+<style id="yaan-v2">
+html:not([data-rol="ADMIN"]) #nav-cuentas,html:not([data-rol="ADMIN"]) #view-cuentas{display:none!important}
+#rank .rk2{width:100%;grid-column:1/-1}
+.rk2-tabs{display:flex;gap:10px;margin-bottom:12px}
+.rk2-tabs button{flex:1;padding:12px;border:0;border-radius:14px;font-weight:800;background:#e5e7eb;color:#374151;cursor:pointer}
+.rk2-tabs button.on{background:var(--c);color:#fff}
+.rk2-x{overflow-x:auto}
+.rk2 table{width:100%;min-width:560px;border-collapse:collapse;font-size:12.5px}
+.rk2 th{padding:9px;background:#1f3354;color:#fff}
+.rk2 td{padding:8px 10px;border-bottom:1px solid rgba(128,128,128,.25)}
+.rk2 tr[data-i]{cursor:pointer}.rk2 tr.sel td{background:rgba(128,128,128,.14)}
+.rk2 .bar{display:block;min-width:110px;height:12px;border-radius:9px;background:rgba(128,128,128,.22)}
+.rk2 .bar i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.rk2 .pill{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--c);color:#fff;font-weight:800;white-space:nowrap}
+.rk2 svg{width:100%;min-width:620px;display:block;margin-top:6px}
+.rk2 svg text{fill:currentColor;font-size:11px;font-weight:700;text-anchor:middle}
+</style>
+<script id="yaan-v2-js">
+(function(){
+const $=id=>document.getElementById(id);
+const rol=()=>(localStorage.getItem('yaan_active_role')||'').toUpperCase();
+const marcarRol=()=>document.documentElement.dataset.rol=rol(); marcarRol(); setInterval(marcarRol,1500);
+
+/* Ranking con pestañas, tabla y gráfica */
+let modo='prot', sel=0;
+const E=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n=v=>Number(v)||0;
+const CAMPOS=[['prot','Proteína %'],['em','Energía kcal'],['fibra','Fibra %'],['grasa','Grasa %'],['calcio','Calcio %'],['fosforo','Fósforo %'],['lisina','Lisina %'],['metionina','Metionina %'],['colina','Colina mg']];
+function pintar(){
+  const box=$('rank'); if(!box) return;
+  const P=modo==='prot', base=listaAlimentos.filter(a=>n(a[modo])>0).sort((a,b)=>n(b[modo])-n(a[modo]));
+  const max=n(base[0]?.[modo])||1; if(sel>=base.length) sel=0;
+  const a=base[sel];
+  let graf='';
+  if(a){
+    const pts=CAMPOS.map(([k],i)=>{const top=Math.max(1e-9,...listaAlimentos.map(x=>n(x[k])));return [45+i*101,135-n(a[k])/top*105];});
+    graf=`<h3 style="font-weight:800;margin-top:14px">Perfil nutricional de ${E(a.insumo)}</h3><div class="rk2-x"><svg viewBox="0 0 900 170"><polyline fill="none" stroke="var(--c)" stroke-width="3" points="${pts.join(' ')}"/>${pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5" fill="var(--c)"/><text x="${x}" y="${y-10}">${n(a[CAMPOS[i][0]])}</text><text x="${x}" y="160">${CAMPOS[i][1]}</text>`).join('')}</svg></div><small>Cada punto se compara con el valor más alto de tu lista.</small>`;
+  }
+  box.innerHTML=`<div class="rk2" style="--c:${P?'#e55b5d':'#3a8a8c'}"><div class="rk2-tabs"><button type="button" data-m="prot" class="${P?'on':''}">💪 PROTEICOS</button><button type="button" data-m="em" class="${P?'':'on'}">⚡ ENERGÉTICOS</button></div><div class="rk2-x"><table><tr><th>Ingrediente</th><th>Detalle</th><th>${P?'Aporte de proteína':'Aporte de energía'}</th><th>${P?'% Proteína':'Kcal/kg'}</th></tr>${base.map((x,i)=>`<tr data-i="${i}" class="${i===sel?'sel':''}"><td><b>${E(x.insumo)}</b></td><td>${P?`Aporta proteína para crecimiento y músculo${n(x.lisina)>=1?'; rico en lisina':''}.`:`Aporta energía para la ración${n(x.grasa)>=8?'; alto en grasa':''}.`}</td><td><span class="bar"><i style="width:${n(x[modo])/max*100}%"></i></span></td><td><span class="pill">${P?n(x.prot).toFixed(2)+' %':n(x.em).toLocaleString('en-US')}</span></td></tr>`).join('')}</table></div>${graf}</div>`;
+}
+if($('rank')){
+  $('rank').addEventListener('click',e=>{const b=e.target.closest('[data-m]'),f=e.target.closest('[data-i]');if(b){modo=b.dataset.m;sel=0;pintar();}else if(f){sel=+f.dataset.i;pintar();}});
+  window.renderRanking=pintar; pintar();
+}
+
+/* Método Pearson y guía */
+const cant=$('sel-cant-insumos'); if(!cant) return;
+const caja=cant.parentElement;
+caja.querySelector('label').textContent='CANTIDAD DE ALIMENTOS';
+caja.parentElement.classList.replace('lg:grid-cols-5','lg:grid-cols-6');
+caja.insertAdjacentHTML('beforebegin','<div><label class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">MÉTODO PEARSON</label><select id="sel-metodo" class="yaan-input"><option value="">-- Seleccionar --</option><option value="s">Simple</option><option value="c">Compuesto</option><option value="d">Doble cuadrado</option></select></div>');
+const met=$('sel-metodo');
+function opciones(v){
+  const l={s:['2'],c:['4','6'],d:['4']}[met.value]||[];
+  cant.innerHTML=(l.length===1?'':'<option value="">-- Seleccionar --</option>')+l.map(x=>`<option value="${x}">${x} Alimentos</option>`).join('');
+  if(l.includes(v)) cant.value=v;
+}
+opciones(''); 
+met.addEventListener('change',()=>{opciones('');alCambiarCantidadInsumos();guia();});
+cant.addEventListener('change',()=>guia());
+const pill=$('guide-pill-status'), pc=$('guide-candidatos-prot'), ec=$('guide-candidatos-ener');
+pill.parentElement.querySelector('h2').textContent='GUÍA DE FORMULACIÓN BALANCEADA';
+pc.previousElementSibling.textContent='CANDIDATOS PROTEICOS';
+ec.previousElementSibling.textContent='CANDIDATOS ENERGÉTICOS';
+let ocupado=false;
+function guia(){
+  if(ocupado) return; ocupado=true;
+  const esp=$('sel-especie').value, et=$('sel-etapa').value, info=guiaZootecnica[esp]?.[et];
+  if(!info){pill.textContent='Seleccione especie y etapa para cargar los insumos vitales recomendados.';}
+  else{
+    const k=met.value==='c'?(cant.value==='6'?3:cant.value==='4'?2:0):met.value?1:0;
+    const meta=n($('inp-prot-buscada').value)||info.prot;
+    /* Proteicos: superan la meta. Energéticos: no la superan y tienen más energía */
+    const p=listaAlimentos.filter(a=>n(a.prot)>meta), en=listaAlimentos.filter(a=>n(a.prot)<=meta).sort((a,b)=>n(b.em)-n(a.em));
+    const {proteicosTop3}=obtenerCandidatosRecomendados(meta);
+    const prot=[...proteicosTop3,...p].filter((a,i,l)=>n(a.prot)>meta&&l.findIndex(x=>x.insumo===a.insumo)===i);
+    const txt=l=>k?l.slice(0,k).map(a=>a.insumo).join(' • ')||'--':'Elige método y cantidad';
+    const tp=txt(prot), te=txt(en);
+    if(pc.textContent!==tp) pc.textContent=tp;
+    if(ec.textContent!==te) ec.textContent=te;
+  }
+  setTimeout(()=>ocupado=false,0);
+}
+new MutationObserver(guia).observe(pc,{childList:true});
+guia();
+})();
+</script>
 </body>
 </html>
