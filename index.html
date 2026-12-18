@@ -25,8 +25,16 @@
         }catch(_){}
       }
       P.getItem=function(key){ var mk=mapear(this,key); if(mk!==key) migrar(this,key,mk); return g.call(this,mk); };
-      P.setItem=function(key,val){ return st.call(this,mapear(this,key),val); };
-      P.removeItem=function(key){ return rm.call(this,mapear(this,key)); };
+      P.setItem=function(key,val){
+        var r=st.call(this,mapear(this,key),val);
+        if(this===window.localStorage && PER_USER.indexOf(key)>=0){ try{ if(window.__yaanNubeHook) window.__yaanNubeHook(key,String(val)); }catch(_){} }
+        return r;
+      };
+      P.removeItem=function(key){
+        var r=rm.call(this,mapear(this,key));
+        if(this===window.localStorage && PER_USER.indexOf(key)>=0){ try{ if(window.__yaanNubeHook) window.__yaanNubeHook(key,null); }catch(_){} }
+        return r;
+      };
     }catch(_){}
   })();
   </script>
@@ -2201,6 +2209,61 @@ html body.dark-mode #body-resultado-formulacion { background:var(--surface) !imp
 @keyframes yg-bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
 @media (prefers-reduced-motion:reduce) { .yaan-ganador * { animation:none !important; } }
 </style>
+<style id="yaan-retoques-2">
+/* ===== Fondo gris detrás del usuario / tema / engranaje ===== */
+html body:not(#t1):not(#t2) header > div > div:not(#badge-usuario-activo),
+html body.dark-mode header > div > div:not(#badge-usuario-activo) { background:transparent !important; background-color:transparent !important; box-shadow:none !important; }
+html body:not(#t1):not(#t2) header #badge-usuario-activo { box-shadow:none !important; }
+
+/* ===== Panel inferior: recogido y más bajo ===== */
+.program-panel.yaan-colapsado { padding-top:12px !important; padding-bottom:12px !important; min-height:0 !important; }
+.program-panel:has(> #program-grid):not(.yaan-colapsado) { padding-top:14px !important; padding-bottom:14px !important; }
+.program-panel:has(> #program-grid) > .flex.items-center.justify-between { margin-bottom:8px !important; }
+#program-title { font-size:18px !important; }
+#program-grid { gap:10px !important; }
+#program-grid .min-h-\[176px\] { min-height:0 !important; }
+#program-grid .card-prog-teal { padding:10px 14px !important; }
+html body #ventas-12m-chart { height:70px !important; }
+#program-grid .lg\:col-span-3 > div { padding-top:8px !important; padding-bottom:8px !important; }
+#program-grid .w-\[176px\] { width:136px !important; height:116px !important; }
+#program-grid .w-\[176px\] > svg { width:136px !important; height:116px !important; }
+#rhythm-val { font-size:17px !important; margin-top:0 !important; }
+
+/* ===== Podio: iconos más arriba, pegados al título ===== */
+#card-podio { padding-top:24px !important; padding-bottom:4px !important; align-items:flex-start !important; }
+#card-podio .podio-svg { height:124px; }
+.yaan-ganador .yg-tab { top:4px; }
+.yaan-ganador .yg-panel { padding-top:30px; }
+.yaan-ganador .yg-trofeo { font-size:24px; }
+
+/* ===== Podio de Sorteo (Top 3) ===== */
+.yaan-sorteo { border-radius:24px; overflow:hidden; border:1px solid var(--border); background:var(--surface); box-shadow:0 10px 28px var(--shadow-color); }
+.yaan-sorteo-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:18px 22px;
+  background:linear-gradient(135deg,#14202B 0%,#1D3A52 55%,#2F6F73 100%); border-bottom:3px solid #DDA853; }
+html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head :is(h3,p,span,button) { color:#FFFFFF !important; }
+html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-eyebrow { display:block; font-size:9px; font-weight:800; letter-spacing:.16em; color:#F2C879 !important; }
+html body:not(#t1):not(#t2) #yaan-sorteo-card h3 { font-size:19px; font-weight:800; letter-spacing:-.01em; margin-top:3px; }
+html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11.5px; opacity:.9; margin-top:3px; }
+.yaan-sorteo-btn { cursor:pointer; padding:8px 14px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(255,255,255,.14) !important; border:1px solid rgba(255,255,255,.34) !important; }
+.yaan-sorteo-btn:hover { background:rgba(255,255,255,.24) !important; }
+.yaan-sorteo-body { padding:16px 20px 18px; }
+.yaan-sorteo-scroll { overflow-x:auto; }
+.yaan-sorteo-tabla { width:100%; min-width:520px; border-collapse:separate; border-spacing:0 8px; font-size:13px; }
+.yaan-sorteo-tabla th { text-align:left; font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:4px 12px; color:var(--text-secondary); }
+.yaan-sorteo-tabla th.num, .yaan-sorteo-tabla td.num { text-align:right; }
+.yaan-sorteo-tabla td { padding:12px; background:var(--surface-alt); color:var(--text-primary); font-weight:700; }
+.yaan-sorteo-tabla td:first-child { border-radius:14px 0 0 14px; }
+.yaan-sorteo-tabla td:last-child { border-radius:0 14px 14px 0; }
+.yaan-sorteo-tabla td.vacio { text-align:center; border-radius:14px; font-weight:600; color:var(--text-secondary); }
+.yaan-sorteo-tabla td.cuenta { font-weight:600; color:var(--text-secondary); }
+.yaan-sorteo-tabla td.num { font-variant-numeric:tabular-nums; }
+.yaan-sorteo-tabla .medalla { display:inline-flex; align-items:center; justify-content:center; min-width:36px; height:30px; padding:0 8px; border-radius:999px; font-weight:800; font-size:13px; color:#183B4E; }
+.yaan-sorteo-tabla .m1 { background:linear-gradient(135deg,#F9E3A8,#DDA853); }
+.yaan-sorteo-tabla .m2 { background:linear-gradient(135deg,#F1F5F9,#B8C2CC); }
+.yaan-sorteo-tabla .m3 { background:linear-gradient(135deg,#F3D2B3,#B98A63); }
+.yaan-sorteo-tabla small { display:block; font-weight:600; color:var(--text-secondary); font-size:10.5px; }
+.yaan-sorteo-msg { margin-top:4px; font-size:11px; color:var(--text-secondary); }
+</style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased">
   <!-- ===== LOGIN (aislado en Shadow DOM para no chocar con los estilos del dashboard) ===== -->
@@ -3095,6 +3158,27 @@ html body.dark-mode #body-resultado-formulacion { background:var(--surface) !imp
         <p class="text-[14px] text-gray-500">Gestión de credenciales, planes de suscripción y vigencia de acceso.</p>
       </div>
 
+      <!-- PODIO DE SORTEO (solo administrador) -->
+      <div id="yaan-sorteo-card" class="yaan-sorteo" data-solo-admin>
+        <div class="yaan-sorteo-head">
+          <div>
+            <span class="yaan-sorteo-eyebrow">SOLO ADMINISTRADOR</span>
+            <h3 id="yaan-sorteo-titulo">Podio de Sorteo (Top 3 Ganadores)</h3>
+            <p id="yaan-sorteo-sub">Mayores compradores acumulados de todas las cuentas.</p>
+          </div>
+          <button type="button" id="btn-sorteo-actualizar" class="yaan-sorteo-btn">↻ Actualizar</button>
+        </div>
+        <div class="yaan-sorteo-body">
+          <div class="yaan-sorteo-scroll">
+            <table class="yaan-sorteo-tabla">
+              <thead><tr><th>Puesto</th><th>Ganador / Comprador</th><th>Cuenta</th><th class="num">Total acumulado</th></tr></thead>
+              <tbody id="sorteo-body"><tr><td colspan="4" class="vacio">Cargando…</td></tr></tbody>
+            </table>
+          </div>
+          <p id="sorteo-msg" class="yaan-sorteo-msg"></p>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <form id="form-nueva-cuenta" onsubmit="crearNuevaCuenta(event)" class="lg:col-span-4 program-panel p-6 flex flex-col gap-4">
           <div>
@@ -3934,13 +4018,14 @@ html body.dark-mode #body-resultado-formulacion { background:var(--surface) !imp
       const horasRestantes = msRestantes / (1000 * 60 * 60);
       const diasRestantes = Math.max(1, Math.ceil(horasRestantes / 24));
 
-      box.classList.remove("hidden");
+      // Se eliminó el texto "Tu cuenta tiene una duración de ..."; solo queda el aviso de las últimas 12 h
+      diasEl.textContent = "";
+      diasEl.style.display = "none";
       if (horasRestantes <= 12) {
-        const hrsRedondeadas = Math.max(1, Math.ceil(horasRestantes));
-        diasEl.textContent = `Tu cuenta tiene una duración de ${hrsRedondeadas} hora${hrsRedondeadas === 1 ? "" : "s"}`;
+        box.classList.remove("hidden");
         alerta12hEl.classList.remove("hidden");
       } else {
-        diasEl.textContent = `Tu cuenta tiene una duración de ${diasRestantes} día${diasRestantes === 1 ? "" : "s"}`;
+        box.classList.add("hidden");
         alerta12hEl.classList.add("hidden");
       }
     }
@@ -4735,13 +4820,21 @@ html body.dark-mode #body-resultado-formulacion { background:var(--surface) !imp
 
     const toggleBtn = document.getElementById("toggle-program");
     const programGrid = document.getElementById("program-grid");
-    let collapsed = false;
+    const programPanel = toggleBtn.closest(".program-panel");
+    const programCabecera = programPanel ? programPanel.querySelector(":scope > .flex.items-center.justify-between") : null;
+    let collapsed = true; // al entrar, el panel inferior aparece recogido
+    function aplicarColapsoPanel() {
+      programGrid.style.display = collapsed ? "none" : "grid";
+      if (programCabecera) programCabecera.style.display = collapsed ? "none" : "";
+      toggleBtn.classList.toggle("is-collapsed", collapsed);
+      if (programPanel) programPanel.classList.toggle("yaan-colapsado", collapsed);
+      if (!collapsed) renderizarMejorCompradorAnual();
+    }
     toggleBtn.onclick = () => {
       collapsed = !collapsed;
-      programGrid.style.display = collapsed ? "none" : "grid";
-      toggleBtn.classList.toggle("is-collapsed", collapsed);
-      if (!collapsed) renderizarMejorCompradorAnual();
+      aplicarColapsoPanel();
     };
+    aplicarColapsoPanel();
 
     /* =========================================================
        SECCIÓN FORMULACIÓN (ESTADO INICIAL VACÍO + CANDIDATOS + PEARSON)
@@ -6671,6 +6764,7 @@ window.renderRanking();
   const SUPABASE_URL = "https://qwxrkvetxaewmwccasbl.supabase.co";
   const SUPABASE_KEY = "sb_publishable_k-1BvUOw2LiGU_7iFucX9w_b-eVaI8n";
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  window.__yaanSb = sb; // lo usa la sincronización por cuenta y el podio de sorteo
 
   const claveNube = (p) => p.length >= 3 && p.length < 6 ? p + "#yaan#" : p;
   const correoDeUsuario = (u) => {
@@ -7432,6 +7526,201 @@ guia();
   }
   montarGanador();
   try { actualizarGanador(); } catch (_) {}
+})();
+</script>
+
+<script id="yaan-nube-js">
+(function () {
+  "use strict";
+  var sb = window.__yaanSb;
+  if (!sb) return;
+
+  /* =========================================================
+     A. SINCRONIZACIÓN POR CUENTA (tabla datos_usuario, protegida con RLS)
+     ========================================================= */
+  var MAPA = {
+    "yaan_alimentos_db_v3": "alimentos",
+    "yaan_print_history_v1": "ventas",
+    "yaan_print_history_voided_v1": "ventas_anuladas",
+    "yaan_annual_archive_v1": "archivo_anual"
+  };
+  var listo = false, sesion = null, pendientes = {}, timers = {}, fallidos = {}, avisado = false;
+
+  function estable(v) {
+    if (Array.isArray(v)) return "[" + v.map(estable).join(",") + "]";
+    if (v && typeof v === "object") {
+      return "{" + Object.keys(v).sort().map(function (k) { return JSON.stringify(k) + ":" + estable(v[k]); }).join(",") + "}";
+    }
+    return JSON.stringify(v);
+  }
+  function parsear(t) { try { return JSON.parse(t); } catch (_) { return undefined; } }
+  function aviso(msg, e) {
+    if (e) console.warn("[YAAN nube]", msg, e);
+    if (!avisado && typeof window.notificar === "function") { avisado = true; try { window.notificar(msg); } catch (_) {} }
+  }
+
+  async function subir(key, val) {
+    if (!sesion) return;
+    var clave = MAPA[key];
+    try {
+      var r;
+      if (val === null) {
+        r = await sb.from("datos_usuario").delete().eq("clave", clave);
+      } else {
+        var valor = parsear(val);
+        if (valor === undefined) return;
+        r = await sb.from("datos_usuario").upsert({ clave: clave, valor: valor }, { onConflict: "user_id,clave" });
+      }
+      if (r && r.error) throw r.error;
+      delete fallidos[key];
+    } catch (e) {
+      fallidos[key] = val;
+      var m = String((e && e.message) || "");
+      if (/datos_usuario|relation|schema cache/i.test(m)) aviso("Falta ejecutar el SQL de Supabase para guardar tus datos en la nube.", e);
+      else console.warn("[YAAN nube] no se pudo guardar", clave, e);
+    }
+  }
+  function programar(key, val) {
+    clearTimeout(timers[key]);
+    timers[key] = setTimeout(function () { delete timers[key]; subir(key, val); }, 800);
+  }
+  window.__yaanNubeHook = function (key, val) {
+    if (!MAPA[key] || window.__yaanHidratando) return;
+    if (!listo) { pendientes[key] = val; return; }
+    programar(key, val);
+  };
+  function vaciarCola() {
+    Object.keys(timers).forEach(function (k) {
+      clearTimeout(timers[k]); delete timers[k];
+      var v = null;
+      try { v = localStorage.getItem(k); } catch (_) {}
+      subir(k, v);
+    });
+    Object.keys(fallidos).forEach(function (k) { subir(k, fallidos[k]); });
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && listo) vaciarCola(); });
+  window.addEventListener("online", function () { if (listo) vaciarCola(); else iniciar(0); });
+  setInterval(function () { if (listo && Object.keys(fallidos).length) vaciarCola(); }, 60000);
+
+  async function iniciar(intento) {
+    try {
+      var ses = (await sb.auth.getSession()).data.session;
+      if (!ses) return;
+      sesion = ses;
+      var activo = String(localStorage.getItem("yaan_active_user") || "").trim().toLowerCase();
+      var pr = await sb.from("perfiles").select("usuario").eq("id", ses.user.id).single();
+      var nombre = pr && pr.data && pr.data.usuario ? String(pr.data.usuario).trim().toLowerCase() : "";
+      if (!nombre || nombre !== activo) {
+        if (intento < 4) setTimeout(function () { iniciar(intento + 1); }, 1500);
+        return;
+      }
+      var resp = await sb.from("datos_usuario").select("clave,valor");
+      if (resp.error) throw resp.error;
+      var nube = {};
+      (resp.data || []).forEach(function (f) { nube[f.clave] = f.valor; });
+
+      var cambio = false;
+      window.__yaanHidratando = true;
+      try {
+        Object.keys(MAPA).forEach(function (key) {
+          var clave = MAPA[key];
+          if (!Object.prototype.hasOwnProperty.call(nube, clave)) return;
+          delete pendientes[key];
+          var local = parsear(localStorage.getItem(key));
+          if (local === undefined || estable(local) !== estable(nube[clave])) {
+            localStorage.setItem(key, JSON.stringify(nube[clave]));
+            cambio = true;
+          }
+        });
+      } finally { window.__yaanHidratando = false; }
+      listo = true;
+
+      // Lo que existe solo en este navegador se sube a la cuenta
+      Object.keys(MAPA).forEach(function (key) {
+        if (Object.prototype.hasOwnProperty.call(nube, MAPA[key])) return;
+        var v = pendientes[key] !== undefined ? pendientes[key] : localStorage.getItem(key);
+        if (v !== null && v !== undefined) programar(key, v);
+      });
+      pendientes = {};
+
+      if (cambio) {
+        var ultimo = Number(sessionStorage.getItem("yaan_nube_recarga") || 0);
+        if (Date.now() - ultimo > 20000) {
+          sessionStorage.setItem("yaan_nube_recarga", String(Date.now()));
+          window.location.reload();
+        }
+      }
+    } catch (e) {
+      console.warn("[YAAN nube] no se pudo sincronizar todavía", e);
+      var m = String((e && e.message) || "");
+      if (/datos_usuario|relation|schema cache/i.test(m)) aviso("Falta ejecutar el SQL de Supabase para guardar tus datos en la nube.", e);
+      else if (intento < 4) setTimeout(function () { iniciar(intento + 1); }, 5000);
+    }
+  }
+  window.addEventListener("DOMContentLoaded", function () { setTimeout(function () { iniciar(0); }, 1200); });
+  if (document.readyState !== "loading") setTimeout(function () { iniciar(0); }, 1200);
+
+  /* =========================================================
+     B. PODIO DE SORTEO (Top 3) · solo administrador
+     ========================================================= */
+  function esAdmin() { return String(localStorage.getItem("yaan_active_role") || "").trim().toUpperCase() === "ADMIN"; }
+  function dinero(n) { return "S/ " + Number(n || 0).toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function celda(tr, texto, clase) { var td = document.createElement("td"); if (clase) td.className = clase; td.textContent = texto; tr.appendChild(td); return td; }
+  function mensajeTabla(txt) {
+    var body = document.getElementById("sorteo-body"); if (!body) return;
+    body.innerHTML = "";
+    var tr = document.createElement("tr"); var td = celda(tr, txt, "vacio"); td.colSpan = 4; body.appendChild(tr);
+  }
+  var cargandoTop = false;
+  async function cargarTop3() {
+    if (!esAdmin() || cargandoTop) return;
+    var body = document.getElementById("sorteo-body"), msg = document.getElementById("sorteo-msg");
+    if (!body) return;
+    cargandoTop = true;
+    mensajeTabla("Cargando…");
+    try {
+      var r = await sb.rpc("top3_sorteo");
+      if (r.error) throw r.error;
+      var filas = r.data || [];
+      if (!filas.length) { mensajeTabla("Aún no hay compras registradas en las cuentas."); }
+      else {
+        body.innerHTML = "";
+        filas.forEach(function (f) {
+          var tr = document.createElement("tr");
+          var td = document.createElement("td");
+          var med = document.createElement("span");
+          med.className = "medalla m" + f.puesto; med.textContent = f.puesto + "°";
+          td.appendChild(med); tr.appendChild(td);
+          celda(tr, f.comprador);
+          celda(tr, f.cuenta, "cuenta");
+          var tot = celda(tr, dinero(f.total), "num");
+          var sm = document.createElement("small"); sm.textContent = f.compras + (Number(f.compras) === 1 ? " compra" : " compras"); tot.appendChild(sm);
+          body.appendChild(tr);
+        });
+      }
+      if (msg) msg.textContent = "Se calcula con las ventas sincronizadas de cada cuenta · actualizado " + new Date().toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" });
+    } catch (e) {
+      var m = String((e && (e.message || e.code)) || "");
+      if (/42501|denegado/i.test(m)) mensajeTabla("Acceso denegado: solo el administrador puede ver este podio.");
+      else if (/PGRST202|top3_sorteo|schema cache/i.test(m)) mensajeTabla("Falta ejecutar el archivo SQL en Supabase (función top3_sorteo).");
+      else mensajeTabla("No se pudo cargar el podio. Intenta de nuevo.");
+      console.warn("[YAAN podio]", e);
+    } finally { cargandoTop = false; }
+  }
+  var btn = document.getElementById("btn-sorteo-actualizar");
+  if (btn) btn.addEventListener("click", cargarTop3);
+  if (typeof window.activarPestana === "function") {
+    var original = window.activarPestana;
+    window.activarPestana = function (tab) {
+      var r = original.apply(this, arguments);
+      if (tab === "Control de Cuentas") cargarTop3();
+      return r;
+    };
+  }
+  setTimeout(function () {
+    var v = document.getElementById("view-cuentas");
+    if (v && !v.classList.contains("hidden")) cargarTop3();
+  }, 1800);
 })();
 </script>
 
