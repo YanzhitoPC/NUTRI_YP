@@ -1,6 +1,35 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <script>
+  /* DATOS POR CUENTA: alimentos, historial y ventas se guardan separados para cada usuario */
+  (function(){
+    try{
+      var PER_USER=["yaan_alimentos_db_v3","yaan_print_history_v1","yaan_print_history_voided_v1","yaan_annual_archive_v1"];
+      var P=Storage.prototype, g=P.getItem, st=P.setItem, rm=P.removeItem;
+      function quien(){ try{ return String(g.call(window.localStorage,"yaan_active_user")||"").trim().toLowerCase(); }catch(_){ return ""; } }
+      function mapear(obj,key){
+        if(obj!==window.localStorage||PER_USER.indexOf(key)<0) return key;
+        var u=quien(); return u ? key+"::"+encodeURIComponent(u) : key;
+      }
+      function migrar(obj,key,mk){
+        try{
+          if(g.call(obj,mk)!==null) return;
+          var flag="yaan_datos_migrados_admin_v1";
+          var rol=String(g.call(obj,"yaan_active_role")||"").trim().toUpperCase();
+          if(rol==="ADMIN" && g.call(obj,flag)===null){
+            var viejo=g.call(obj,key);
+            if(viejo!==null) st.call(obj,mk,viejo);
+            st.call(obj,flag,quien());
+          }
+        }catch(_){}
+      }
+      P.getItem=function(key){ var mk=mapear(this,key); if(mk!==key) migrar(this,key,mk); return g.call(this,mk); };
+      P.setItem=function(key,val){ return st.call(this,mapear(this,key),val); };
+      P.removeItem=function(key){ return rm.call(this,mapear(this,key)); };
+    }catch(_){}
+  })();
+  </script>
   <style>
     /* Mientras no haya sesión válida solo se ve el login */
     html.yaan-locked body > :not(#yaan-login-host) { display: none !important; }
@@ -2068,6 +2097,109 @@ body.dark-mode #icono-foto-custom-box { background-color: #1d2027 !important; bo
 body.dark-mode .icon-option-card span:last-child { color: #e5e7eb !important; }
 body.dark-mode #yaan-toast { background-color: #f3f4f6 !important; color: #111827 !important; }
 
+</style>
+<style id="yaan-retoques-finales">
+/* ===== 1. VENTA ANUAL y textos del panel inferior siempre legibles ===== */
+html body:not(#t1):not(#t2) .program-panel .card-prog-teal h4,
+html body:not(#t1):not(#t2) .program-panel .card-prog-teal #ventas-anual-total-centro { color:#FFFFFF !important; }
+html body:not(#t1):not(#t2) .program-panel .card-prog-teal #ventas-anio-sub { color:rgba(255,255,255,.86) !important; }
+html body:not(#t1):not(#t2) .program-panel .text-gray-300 { color:#DCE4EC !important; }
+html body:not(#t1):not(#t2) .program-panel .text-gray-200,
+html body:not(#t1):not(#t2) .program-panel .text-gray-100 { color:#F1F5F9 !important; }
+
+/* ===== 2. Icono de perfil: sin fondo blanco, más grande, controles centrados ===== */
+html body:not(#t1):not(#t2) header #badge-usuario-activo,
+html body:not(#t1):not(#t2) header button#btn-toggle-theme,
+html body:not(#t1):not(#t2) header button#btn-settings-menu { background:transparent !important; background-color:transparent !important; }
+html body:not(#t1):not(#t2) header #badge-usuario-activo { padding:1px 14px 1px 1px !important; height:44px; align-items:center; }
+html body:not(#t1):not(#t2) #avatar-inicial { width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; }
+html body:not(#t1):not(#t2) #avatar-inicial:has(img.yaan-avatar-img) { background:transparent !important; background-color:transparent !important; border-color:transparent !important; }
+html body:not(#t1):not(#t2) #avatar-inicial img.yaan-avatar-img { background:transparent !important; }
+header > div.relative { align-items:center !important; }
+header div:has(> #badge-usuario-activo) { position:relative; }
+header #cuenta-vigencia-info { position:absolute; top:calc(100% + 2px); right:0; width:max-content; max-width:230px; z-index:5; }
+#modal-cambiar-icono .icon-option-card > span:first-child { background:transparent !important; border-color:transparent !important; }
+#modal-cambiar-icono .icon-option-card > span:first-child img { background:transparent !important; }
+
+/* ===== 3. Control de Cuentas: cabecera legible y acorde al diseño ===== */
+html body:not(#t1):not(#t2) #view-cuentas .yaan-accounts-heading {
+  background:linear-gradient(135deg,#14202B 0%,#1D3A52 55%,#2F6F73 100%) !important;
+  border-bottom:3px solid #DDA853; color:#FFFFFF; }
+html body:not(#t1):not(#t2) #view-cuentas .yaan-accounts-heading :is(h3,p,span,strong,div,button) { color:#FFFFFF !important; }
+html body:not(#t1):not(#t2) #view-cuentas .yaan-accounts-heading .yaan-accounts-eyebrow { color:#F2C879 !important; opacity:1; }
+html body:not(#t1):not(#t2) #view-cuentas .yaan-accounts-heading p { opacity:.9; }
+html body:not(#t1):not(#t2) #view-cuentas .yaan-accounts-summary > div { background:rgba(255,255,255,.10) !important; border:1px solid rgba(255,255,255,.24) !important; }
+html body:not(#t1):not(#t2) #view-cuentas .yaan-summary-label { color:#E3EDF5 !important; opacity:.92; }
+html body:not(#t1):not(#t2) #view-cuentas .yaan-accounts-summary > div:nth-child(2) strong { color:#A7E9EA !important; }
+html body:not(#t1):not(#t2) #view-cuentas .yaan-accounts-summary > div:nth-child(3) strong { color:#FFB4A8 !important; }
+html body:not(#t1):not(#t2) #view-cuentas .yaan-accounts-summary > div:nth-child(4) strong { color:#8FE3B5 !important; }
+html body:not(#t1):not(#t2) #view-cuentas #badge-total-cuentas,
+html body:not(#t1):not(#t2) #view-cuentas .yaan-accounts-refresh { background:rgba(255,255,255,.14) !important; border:1px solid rgba(255,255,255,.34) !important; color:#FFFFFF !important; }
+html body:not(#t1):not(#t2) #view-cuentas .yaan-online-list .yaan-online-empty { color:#D7E4EE !important; }
+html body:not(#t1):not(#t2) #view-cuentas .yaan-accounts-heading-icon { background:transparent !important; border-color:rgba(255,255,255,.35) !important; }
+
+/* ===== 4. Partes fijas al subir y bajar ===== */
+@media (min-width:900px) {
+  html body:not(#t1):not(#t2) header { position:sticky; top:10px; z-index:70;
+    box-shadow:0 0 0 10px var(--bg-app), 0 10px 26px var(--shadow-color) !important; }
+  #view-alimentos > div:first-child {
+    position:sticky; top:var(--yaan-sticky-top,92px); z-index:60;
+    background:var(--bg-app); padding:10px 4px 12px; margin:0 -4px;
+    box-shadow:0 -14px 0 0 var(--bg-app); }
+}
+@media (min-width:900px) and (min-height:720px) {
+  #view-formulacion > .yaan-box-white:first-child {
+    position:sticky; top:var(--yaan-sticky-top,92px); z-index:60;
+    box-shadow:0 -14px 0 0 var(--bg-app), 0 10px 24px var(--shadow-color) !important; }
+}
+/* Columna ALIMENTO fija hasta la fila TOTALES */
+#view-formulacion .overflow-x-auto > table :is(th,td):first-child { position:sticky; left:0; z-index:2; }
+html body:not(#t1):not(#t2) #view-formulacion .overflow-x-auto > table thead th { background:var(--inverse-bg) !important; color:var(--inverse-fg) !important; }
+html body:not(#t1):not(#t2) #view-formulacion .overflow-x-auto > table thead th:first-child { z-index:3; }
+html body:not(#t1):not(#t2) #view-formulacion .overflow-x-auto > table tbody td:first-child { background:var(--surface) !important; box-shadow:1px 0 0 var(--border); }
+html body:not(#t1):not(#t2) #view-formulacion .overflow-x-auto > table tbody tr.row-total-mezcla td:first-child { background:color-mix(in srgb, var(--accent) 18%, var(--surface)) !important; }
+
+/* ===== 5. Modo oscuro: lo claro pasa a oscuro y el texto oscuro a claro ===== */
+body.dark-mode #guide-pill-status { background:rgba(58,139,140,.22) !important; border-color:rgba(111,195,196,.45) !important; color:#9EE3E4 !important; }
+body.dark-mode :is(.bg-emerald-50,.bg-green-50,.bg-rose-50,.bg-red-50,.bg-amber-50,.bg-amber-100,.bg-blue-50,.bg-orange-50,.bg-yellow-50) { background-color:#1F2630 !important; border-color:#2F3744 !important; }
+body.dark-mode :is(.text-red-800,.text-red-700,.text-emerald-700,.text-emerald-800,.text-green-700,.text-amber-700,.text-amber-800,.text-orange-700,.text-blue-700,.text-blue-800,.text-gray-950) { color:#F3F4F6 !important; }
+body.dark-mode :is(.border-gray-200,.border-gray-200\/60,.border-gray-200\/80,.border-orange-200,.border-emerald-200) { border-color:#2B303B !important; }
+html body.dark-mode :is(#view-alimentos,#view-ventas,#view-cuentas) thead tr,
+html body.dark-mode :is(#view-alimentos,#view-ventas,#view-cuentas) thead th { background:var(--surface-alt) !important; color:var(--text-secondary) !important; }
+html body.dark-mode :is(#view-alimentos,#view-ventas,#view-cuentas) tbody tr:hover { background:var(--surface-alt) !important; }
+html body.dark-mode :is(#view-alimentos,#view-ventas,#view-cuentas) td { border-bottom-color:var(--border) !important; }
+html body.dark-mode #view-formulacion .overflow-x-auto { border-color:var(--border) !important; }
+html body.dark-mode #body-resultado-formulacion { background:var(--surface) !important; }
+
+/* ===== 6. GANADOR DEL AÑO (tarjeta del podio) ===== */
+#card-podio { position:relative; padding-top:34px !important; align-items:flex-end !important; }
+#card-podio .podio-svg { height:166px; }
+.yaan-ganador { position:absolute; inset:0; z-index:6; pointer-events:none; }
+.yaan-ganador .yg-tab { pointer-events:auto; position:absolute; top:6px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:6px;
+  padding:3px 11px; border-radius:999px; cursor:pointer; white-space:nowrap; font:800 9.5px/1.2 'Plus Jakarta Sans',sans-serif; letter-spacing:.08em;
+  color:#183B4E; border:1px solid #F2C879; background:linear-gradient(135deg,#F9E3A8 0%,#DDA853 55%,#F5EEDC 100%);
+  box-shadow:0 3px 10px rgba(221,168,83,.45); }
+.yaan-ganador .yg-tab .yg-star { color:#B8741A; font-size:10px; animation:yg-twinkle 1.6s ease-in-out infinite; }
+.yaan-ganador .yg-tab .yg-star.s2 { animation-delay:.4s; }
+.yaan-ganador .yg-tab svg { transition:transform .25s ease; }
+.yaan-ganador.is-open .yg-tab svg { transform:rotate(180deg); }
+.yaan-ganador .yg-panel { pointer-events:auto; position:absolute; inset:0; padding:40px 12px 12px; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:3px;
+  overflow:hidden; cursor:pointer; border-radius:inherit;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(242,200,121,.45) 0%,rgba(39,84,138,.0) 55%),linear-gradient(160deg,#183B4E 0%,#27548A 52%,#14202B 100%); }
+.yaan-ganador.is-open .yg-panel { display:flex; animation:yg-in .35s ease both; }
+.yaan-ganador .yg-trofeo { font-size:30px; line-height:1; filter:drop-shadow(0 3px 6px rgba(0,0,0,.35)); animation:yg-bounce 1.8s ease-in-out infinite; }
+.yaan-ganador .yg-etiqueta { font:800 9px/1.2 'Plus Jakarta Sans',sans-serif; letter-spacing:.14em; color:#F2C879; }
+.yaan-ganador .yg-nombre { font:800 15px/1.15 'Plus Jakarta Sans',sans-serif; color:#FFFFFF; max-width:100%; overflow-wrap:anywhere; text-shadow:0 2px 8px rgba(0,0,0,.4); }
+.yaan-ganador .yg-monto { font:700 11.5px/1.2 'Plus Jakarta Sans',sans-serif; color:#F5EEDC; }
+.yaan-ganador .yg-conf { position:absolute; top:-12px; width:6px; height:11px; border-radius:2px; opacity:0; animation:yg-fall linear infinite; }
+.yaan-ganador .yg-cinta { position:absolute; top:0; width:26px; height:70px; opacity:.9; transform-origin:top center; animation:yg-sway 2.6s ease-in-out infinite alternate; }
+.yaan-ganador .yg-cinta.izq { left:6px; } .yaan-ganador .yg-cinta.der { right:6px; animation-delay:.6s; }
+@keyframes yg-in { from{opacity:0; transform:scale(.97)} to{opacity:1; transform:none} }
+@keyframes yg-fall { 0%{transform:translateY(0) rotate(0); opacity:0} 10%{opacity:1} 100%{transform:translateY(190px) rotate(520deg); opacity:.9} }
+@keyframes yg-sway { from{transform:rotate(-7deg)} to{transform:rotate(7deg)} }
+@keyframes yg-twinkle { 0%,100%{opacity:.55; transform:scale(.85)} 50%{opacity:1; transform:scale(1.2)} }
+@keyframes yg-bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+@media (prefers-reduced-motion:reduce) { .yaan-ganador * { animation:none !important; } }
 </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased">
@@ -5116,7 +5248,7 @@ body.dark-mode #yaan-toast { background-color: #f3f4f6 !important; color: #11182
       document.getElementById("kpi-prot-meta").textContent = `Meta: ${meta.toFixed(2)}% proteína`;
       document.getElementById("kpi-ener").textContent = `${Math.round(emPonderada)}`;
 
-      // Renderizar tabla con fila TOTAL MEZCLA
+      // Renderizar tabla con fila TOTALES
       const tbody = document.getElementById("body-resultado-formulacion");
       tbody.innerHTML = filas.map(f => `
         <tr class="hover:bg-gray-50/80 transition">
@@ -5135,7 +5267,7 @@ body.dark-mode #yaan-toast { background-color: #f3f4f6 !important; color: #11182
         </tr>
       `).join("") + `
         <tr class="row-total-mezcla border-t-2 border-orange-200">
-          <td class="py-3.5 px-3 text-left uppercase">TOTAL MEZCLA:</td>
+          <td class="py-3.5 px-3 text-left uppercase">TOTALES:</td>
           <td class="py-3.5 px-2.5">${totalKg.toFixed(2)} kg</td>
           <td class="py-3.5 px-2.5">${protFinalPct.toFixed(2)}%</td>
           <td class="py-3.5 px-2.5">${Math.round(emPonderada)}</td>
@@ -5347,7 +5479,7 @@ body.dark-mode #yaan-toast { background-color: #f3f4f6 !important; color: #11182
                 </tr>
               `).join("")}
               <tr class="total-row">
-                <td>TOTAL MEZCLA</td>
+                <td>TOTALES:</td>
                 <td class="num">${f.kilos}</td>
                 <td class="num">${f.protFinalPct}% Prot.</td>
                 <td class="num">${f.emPonderada} Kcal/kg</td>
@@ -6116,6 +6248,8 @@ body.dark-mode #yaan-toast { background-color: #f3f4f6 !important; color: #11182
 
       renderizarCatalogoRolModal(catalogo);
       actualizarBloqueFotoModal();
+      // Al elegir un ícono se activa de inmediato y se cierra la ventana (todos los roles)
+      guardarSeleccionIcono();
     }
 
     function actualizarBloqueFotoModal() {
@@ -6442,7 +6576,7 @@ body.dark-mode #yaan-toast { background-color: #f3f4f6 !important; color: #11182
     sincronizarPanelConDatosYaan(true);
     const savedTab = localStorage.getItem(STORAGE_KEYS.ACTIVE_TAB);
     if (savedTab && TAB_VIEWS[savedTab] && savedTab !== "Panel principal") {
-      activarPestana("Panel principal");
+      activarPestana(savedTab);
     }
   </script>
 <div id="podio-modal" class="podio-modal" role="dialog" aria-modal="true" aria-labelledby="podio-anio">
@@ -7121,5 +7255,185 @@ new MutationObserver(guia).observe(pc,{childList:true});
 guia();
 })();
 </script>
+<script id="yaan-retoques-js">
+(function () {
+  "use strict";
+
+  /* ---------- A. Alturas para las partes fijas ---------- */
+  function medirFijos() {
+    var h = document.querySelector("header");
+    if (!h) return;
+    var top = Math.round(h.getBoundingClientRect().height) + 10 + 22;
+    document.documentElement.style.setProperty("--yaan-sticky-top", top + "px");
+  }
+  window.addEventListener("resize", medirFijos);
+  window.addEventListener("load", medirFijos);
+  if (window.ResizeObserver) {
+    var hdr = document.querySelector("header");
+    if (hdr) new ResizeObserver(medirFijos).observe(hdr);
+  }
+  medirFijos();
+
+  /* ---------- B. Quedarse en el mismo lugar al actualizar la página ---------- */
+  var SCROLL_KEY = "yaan_scroll_pos_v1";
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (_) {}
+  function tabActual() { try { return localStorage.getItem("yaan_active_tab") || "Panel principal"; } catch (_) { return "Panel principal"; } }
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    setTimeout(function () {
+      ticking = false;
+      try { sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ tab: tabActual(), y: Math.round(window.scrollY) })); } catch (_) {}
+    }, 120);
+  }, { passive: true });
+  function restaurarScroll() {
+    try {
+      var d = JSON.parse(sessionStorage.getItem(SCROLL_KEY) || "null");
+      if (!d || d.tab !== tabActual() || !(d.y > 0)) return;
+      [0, 150, 500, 1200].forEach(function (ms) { setTimeout(function () { window.scrollTo(0, d.y); }, ms); });
+    } catch (_) {}
+  }
+  window.addEventListener("load", restaurarScroll);
+
+  /* ---------- C. Quitar el fondo blanco de los íconos de perfil ---------- */
+  var cacheIconos = {};
+  function quitarBlanco(img) {
+    if (!img || img.dataset.yl === "1") return;
+    if (img.classList.contains("es-subida")) return;
+    var src = img.getAttribute("src") || "";
+    if (!src) return;
+    img.dataset.yl = "1";
+    if (cacheIconos[src]) { img.src = cacheIconos[src]; return; }
+    var im = new Image();
+    im.onload = function () {
+      try {
+        var w = im.naturalWidth, h = im.naturalHeight;
+        if (!w || !h) return;
+        var esc = Math.min(1, 256 / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * esc)), ch = Math.max(1, Math.round(h * esc));
+        var c = document.createElement("canvas");
+        c.width = cw; c.height = ch;
+        var ctx = c.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(im, 0, 0, cw, ch);
+        var data = ctx.getImageData(0, 0, cw, ch), p = data.data;
+        var visto = new Uint8Array(cw * ch), pila = [];
+        function esBlanco(k) { var i = k * 4; return p[i] >= 232 && p[i + 1] >= 232 && p[i + 2] >= 232; }
+        function meter(x, y) {
+          if (x < 0 || y < 0 || x >= cw || y >= ch) return;
+          var k = y * cw + x;
+          if (visto[k] || !esBlanco(k)) return;
+          visto[k] = 1; pila.push(k);
+        }
+        for (var x = 0; x < cw; x++) { meter(x, 0); meter(x, ch - 1); }
+        for (var y = 0; y < ch; y++) { meter(0, y); meter(cw - 1, y); }
+        while (pila.length) {
+          var k = pila.pop(), px = k % cw, py = (k / cw) | 0;
+          meter(px + 1, py); meter(px - 1, py); meter(px, py + 1); meter(px, py - 1);
+        }
+        for (var yy = 0; yy < ch; yy++) {
+          for (var xx = 0; xx < cw; xx++) {
+            var kk = yy * cw + xx, i = kk * 4;
+            if (visto[kk]) { p[i + 3] = 0; continue; }
+            var vecino = (xx > 0 && visto[kk - 1]) || (xx < cw - 1 && visto[kk + 1]) || (yy > 0 && visto[kk - cw]) || (yy < ch - 1 && visto[kk + cw]);
+            if (vecino) {
+              var mn = Math.min(p[i], p[i + 1], p[i + 2]);
+              if (mn >= 180) p[i + 3] = Math.max(0, Math.min(255, Math.round((255 - mn) / 75 * 255)));
+            }
+          }
+        }
+        ctx.putImageData(data, 0, 0);
+        var url = c.toDataURL("image/png");
+        cacheIconos[src] = url;
+        img.src = url;
+      } catch (_) { /* si el navegador bloquea el lienzo, se deja la imagen original */ }
+    };
+    im.src = src;
+  }
+  function procesarIconos() {
+    document.querySelectorAll("#avatar-inicial img.yaan-avatar-img, #icono-grid-rol img, #yaan-accounts-heading-icon img").forEach(quitarBlanco);
+  }
+  var obs = new MutationObserver(function () { procesarIconos(); });
+  ["avatar-inicial", "icono-grid-rol", "yaan-accounts-heading-icon"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) obs.observe(el, { childList: true, subtree: true });
+  });
+  procesarIconos();
+
+  /* ---------- D. GANADOR DEL AÑO (se despliega al hacer clic) ---------- */
+  var COLORES = ["#F2C879", "#DDA853", "#F5EEDC", "#6FA3DB", "#E55B5B", "#6FC3C4", "#FFFFFF"];
+  function cinta(lado, c1, c2) {
+    return '<svg class="yg-cinta ' + lado + '" viewBox="0 0 26 70" aria-hidden="true">' +
+      '<path d="M13 0 C3 10 23 20 13 30 C3 40 23 50 13 60 C8 65 12 68 13 70" fill="none" stroke="' + c1 + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M7 0 C-3 12 17 22 7 34 C-1 44 15 54 9 66" fill="none" stroke="' + c2 + '" stroke-width="2.4" stroke-linecap="round" opacity=".85"/></svg>';
+  }
+  function confeti() {
+    var out = "";
+    for (var i = 0; i < 26; i++) {
+      var col = COLORES[i % COLORES.length];
+      out += '<span class="yg-conf" style="left:' + Math.round(Math.random() * 96) + '%;background:' + col +
+        ';animation-duration:' + (2.4 + Math.random() * 2.2).toFixed(2) + 's;animation-delay:' + (Math.random() * 3).toFixed(2) + 's;' +
+        'width:' + (4 + Math.round(Math.random() * 4)) + 'px;height:' + (8 + Math.round(Math.random() * 6)) + 'px"></span>';
+    }
+    return out;
+  }
+  function montarGanador() {
+    var card = document.getElementById("card-podio");
+    if (!card || card.querySelector(".yaan-ganador")) return;
+    var w = document.createElement("div");
+    w.className = "yaan-ganador";
+    w.innerHTML =
+      '<button type="button" class="yg-tab" aria-expanded="false" aria-label="Mostrar ganador del año">' +
+        '<span class="yg-star">★</span><span class="yg-star s2">★</span><span>GANADOR DEL AÑO</span><span class="yg-star s2">★</span><span class="yg-star">★</span>' +
+        '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
+      '</button>' +
+      '<div class="yg-panel" role="button" tabindex="-1" aria-label="Ocultar ganador del año">' +
+        cinta("izq", "#F2C879", "#6FC3C4") + cinta("der", "#E55B5B", "#F2C879") +
+        '<div class="yg-confetis"></div>' +
+        '<div class="yg-trofeo">🏆</div>' +
+        '<div class="yg-etiqueta">★ CAMPEÓN ' + new Date().getFullYear() + ' ★</div>' +
+        '<div class="yg-nombre">—</div>' +
+        '<div class="yg-monto"></div>' +
+      '</div>';
+    card.appendChild(w);
+    var tab = w.querySelector(".yg-tab"), panel = w.querySelector(".yg-panel");
+    function alternar(e) {
+      e.stopPropagation();           // no abrir el podio grande
+      e.preventDefault();
+      var abierto = w.classList.toggle("is-open");
+      tab.setAttribute("aria-expanded", abierto ? "true" : "false");
+      if (abierto) w.querySelector(".yg-confetis").innerHTML = confeti();
+    }
+    tab.addEventListener("click", alternar);
+    panel.addEventListener("click", alternar);
+    actualizarGanador();
+  }
+  function actualizarGanador() {
+    var w = document.querySelector("#card-podio .yaan-ganador");
+    if (!w) return;
+    var nombre = "Aún sin ganador", monto = "Emite boletas para definirlo";
+    try {
+      var top = (typeof obtenerTopCompradores === "function") ? obtenerTopCompradores(1) : [];
+      if (top && top.length) {
+        nombre = top[0].nombre;
+        monto = "S/ " + Number(top[0].total).toFixed(2) + " · " + top[0].compras + (top[0].compras === 1 ? " compra" : " compras");
+      }
+    } catch (_) {}
+    w.querySelector(".yg-nombre").textContent = nombre;
+    w.querySelector(".yg-monto").textContent = monto;
+  }
+  if (typeof window.renderizarMejorCompradorAnual === "function") {
+    var original = window.renderizarMejorCompradorAnual;
+    window.renderizarMejorCompradorAnual = function () {
+      var r = original.apply(this, arguments);
+      try { actualizarGanador(); } catch (_) {}
+      return r;
+    };
+  }
+  montarGanador();
+  try { actualizarGanador(); } catch (_) {}
+})();
+</script>
+
 </body>
 </html>
