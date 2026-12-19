@@ -15,7 +15,7 @@
       function migrar(obj,key,mk){
         try{
           if(g.call(obj,mk)!==null) return;
-          var flag="yaan_datos_migrados_admin_v1";
+          var flag="yaan_datos_migrados_admin_v1::"+key;
           var rol=String(g.call(obj,"yaan_active_role")||"").trim().toUpperCase();
           if(rol==="ADMIN" && g.call(obj,flag)===null){
             var viejo=g.call(obj,key);
@@ -2264,6 +2264,84 @@ html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11
 .yaan-sorteo-tabla small { display:block; font-weight:600; color:var(--text-secondary); font-size:10.5px; }
 .yaan-sorteo-msg { margin-top:4px; font-size:11px; color:var(--text-secondary); }
 </style>
+<style id="yaan-retoques-3">
+/* ===== Panel inferior: nueva paleta (azul petróleo + dorado) ===== */
+html body:not(#t1):not(#t2) .program-panel:has(> #program-grid) {
+  background:linear-gradient(145deg,#0F2A3D 0%,#14405A 55%,#1B5E6B 100%) !important;
+  border:1px solid rgba(242,200,121,.35) !important; border-top:3px solid #DDA853 !important;
+  box-shadow:0 14px 30px rgba(15,42,61,.30) !important; }
+html body.dark-mode:not(#t1):not(#t2) .program-panel:has(> #program-grid) {
+  background:linear-gradient(145deg,#0A1B28 0%,#0E2D40 55%,#124350 100%) !important; box-shadow:0 14px 30px rgba(0,0,0,.45) !important; }
+html body:not(#t1):not(#t2) #program-title { color:#FFFFFF !important; font-weight:800 !important; letter-spacing:-.01em; }
+html body:not(#t1):not(#t2) #program-subtitle { color:#BFD6E3 !important; font-weight:500; }
+html body:not(#t1):not(#t2) #program-badge { background:rgba(242,200,121,.16) !important; border:1px solid rgba(242,200,121,.55) !important; color:#F9E3A8 !important; font-weight:700; }
+html body:not(#t1):not(#t2) #program-grid .lg\:col-span-3 > div { background:rgba(255,255,255,.09) !important; border:1px solid rgba(255,255,255,.20) !important; backdrop-filter:blur(2px); }
+html body:not(#t1):not(#t2) #program-grid .lg\:col-span-3 > div:hover { border-color:rgba(242,200,121,.6) !important; }
+html body:not(#t1):not(#t2) #program-grid .lg\:col-span-3 > div > span:first-of-type:not(.w-4) { color:#CFE3EE !important; font-weight:600; letter-spacing:.01em; }
+html body:not(#t1):not(#t2) #program-grid .lg\:col-span-3 > div .bg-white\/20 { background:rgba(242,200,121,.65) !important; }
+html body:not(#t1):not(#t2) #program-grid .lg\:col-span-3 > div > span.flex-1 { color:#FFFFFF !important; font-weight:800 !important; font-size:14px; }
+html body:not(#t1):not(#t2) #program-grid .lg\:col-span-3 > div > #prog-rec-focus { color:#F9D98B !important; text-shadow:none !important; }
+
+/* ===== Iconos ↻ ◷ ↶ ↗ con el mismo estilo que ✦ ===== */
+.card-light span.w-9.h-9.rounded-full, .card-insight span.w-9.h-9.rounded-full, .arrow-btn, .yaan-accounts-refresh {
+  font-family:'Segoe UI Symbol','Noto Sans Symbols 2','Apple Symbols','DejaVu Sans',system-ui,sans-serif !important;
+  font-variant-emoji:text; font-weight:800 !important; line-height:1 !important; }
+.card-light span.w-9.h-9.rounded-full { font-size:16px !important; background:color-mix(in srgb,currentColor 14%,transparent) !important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 28%,transparent); }
+.card-insight span.w-9.h-9.rounded-full { font-size:16px !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28); }
+.arrow-btn { font-size:14px !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28); }
+.yaan-accounts-refresh { font-size:17px !important; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.3); }
+.yaan-sorteo-btn { font-family:'Segoe UI Symbol','Noto Sans Symbols 2','Apple Symbols',system-ui,sans-serif; font-variant-emoji:text; }
+
+/* ===== Detalle de la formulación: ALIMENTO a la izquierda ===== */
+#view-formulacion .overflow-x-auto > table :is(th,td):first-child { text-align:left !important; padding-left:16px !important; }
+
+/* ===== Claves de cuentas (solo admin) ===== */
+.yaan-clave-box { margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); }
+.yaan-clave-box label { display:block; font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--text-secondary); margin-bottom:5px; }
+.yaan-clave-row { display:flex; gap:8px; }
+.yaan-clave-row input { flex:1; min-width:0; }
+.yaan-clave-guardar { flex:none; cursor:pointer; padding:8px 14px; border-radius:12px; font-size:12px; font-weight:800; color:#183B4E; background:linear-gradient(135deg,#F9E3A8,#DDA853); border:0; }
+.yaan-clave-guardar:disabled { opacity:.55; cursor:wait; }
+.yaan-clave-nota { font-size:10px; color:var(--text-secondary); margin-top:5px; line-height:1.3; }
+
+/* ===== Sugerencias de clientes al emitir boleta ===== */
+.yaan-sug-wrap { position:relative; }
+.yaan-sug-lista { position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:20; max-height:210px; overflow-y:auto; border-radius:14px;
+  background:var(--surface); border:1px solid var(--border); box-shadow:0 12px 28px var(--shadow-color); padding:4px; display:none; }
+.yaan-sug-lista.on { display:block; }
+.yaan-sug-item { display:flex; justify-content:space-between; gap:8px; width:100%; text-align:left; padding:9px 11px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer;
+  background:transparent; border:0; color:var(--text-primary) !important; }
+.yaan-sug-item small { font-weight:600; color:var(--text-secondary); font-size:10.5px; }
+.yaan-sug-item:hover, .yaan-sug-item.act { background:var(--surface-alt); }
+.yaan-sug-item mark { background:rgba(221,168,83,.35); color:inherit; border-radius:3px; padding:0 1px; }
+.yaan-sug-ayuda { font-size:10.5px; color:var(--text-secondary); margin-top:6px; }
+
+/* ===== Adaptable: celular, tablet y computadora ===== */
+html, body { max-width:100%; }
+img, video, canvas { max-width:100%; }
+@media (min-width:641px) and (max-width:1023px) {
+  #program-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  #program-grid > .lg\:col-span-7 { grid-column:1 / -1; }
+  html body main h1 { font-size:clamp(28px,5vw,38px) !important; }
+  .yaan-sorteo-head { padding:14px 18px; }
+}
+@media (max-width:640px) {
+  html body main h1 { font-size:clamp(24px,8vw,32px) !important; }
+  #program-grid .w-\[154px\], #program-grid .w-\[138px\] { width:auto !important; flex:1 1 42% !important; text-align:left !important; }
+  .program-panel:has(> #program-grid):not(.yaan-colapsado) { padding-left:12px !important; padding-right:12px !important; }
+  #card-podio .podio-svg { height:108px; }
+  .yaan-ganador .yg-tab { font-size:9px; padding:3px 8px; gap:4px; }
+  .yaan-sorteo-head { padding:12px 14px; } .yaan-sorteo-body { padding:12px; }
+  .yaan-sorteo-tabla { min-width:440px; font-size:12px; }
+  .yaan-clave-row { flex-direction:column; } .yaan-clave-guardar { width:100%; padding:10px; }
+  #modal-cliente-impresion > div, #modal-cambiar-icono > div { width:100%; max-width:100% !important; }
+}
+@media (max-width:420px) {
+  html body header { padding:8px 10px !important; }
+  #view-cuentas .yaan-accounts-heading { padding:14px !important; }
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased">
   <!-- ===== LOGIN (aislado en Shadow DOM para no chocar con los estilos del dashboard) ===== -->
@@ -2612,7 +2690,7 @@ html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11
                     <p id="sleep-sub" class="text-[11.5px] text-gray-400">0 altos en proteína</p>
                   </div>
                 </div>
-                <button data-tab-jump="Alimentos" class="arrow-btn w-7 h-7 rounded-full bg-[#141518] text-white flex items-center justify-center text-[11px] shrink-0 cursor-pointer">↗</button>
+                <button data-tab-jump="Alimentos" class="arrow-btn w-7 h-7 rounded-full bg-[#141518] text-white flex items-center justify-center text-[11px] shrink-0 cursor-pointer">↗&#xFE0E;</button>
               </div>
 
               <div class="flex items-end justify-between mt-3">
@@ -2638,7 +2716,7 @@ html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11
                     <div class="scale-row"><span>Lun</span><span>Dom</span><span>Hoy</span></div>
                   </div>
                 </div>
-                <button data-tab-jump="Historial" class="arrow-btn w-7 h-7 rounded-full bg-[#141518] text-white flex items-center justify-center text-[11px] shrink-0 cursor-pointer">↗</button>
+                <button data-tab-jump="Historial" class="arrow-btn w-7 h-7 rounded-full bg-[#141518] text-white flex items-center justify-center text-[11px] shrink-0 cursor-pointer">↗&#xFE0E;</button>
               </div>
 
               <div class="flex items-end justify-between mt-3">
@@ -2660,7 +2738,7 @@ html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11
                     <p class="text-[9px] text-gray-400 leading-tight">Según % proteína de tu lista</p>
                   </div>
                 </div>
-                <button data-tab-jump="Alimentos" class="arrow-btn w-6 h-6 rounded-full bg-[#141518] text-white flex items-center justify-center text-[10px] shrink-0 cursor-pointer" aria-label="Abrir alimentos">↗</button>
+                <button data-tab-jump="Alimentos" class="arrow-btn w-6 h-6 rounded-full bg-[#141518] text-white flex items-center justify-center text-[10px] shrink-0 cursor-pointer" aria-label="Abrir alimentos">↗&#xFE0E;</button>
               </div>
               <div id="dashboard-top-proteina" class="mt-1 flex flex-col gap-[2px] min-w-0" aria-live="polite">
                 <span class="text-[9px] text-gray-400">Cargando alimentos…</span>
@@ -2678,7 +2756,7 @@ html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11
                     <p class="text-[9px] text-gray-400 leading-tight">Según EMKal de tu lista</p>
                   </div>
                 </div>
-                <button data-tab-jump="Alimentos" class="arrow-btn w-6 h-6 rounded-full bg-[#141518] text-white flex items-center justify-center text-[10px] shrink-0 cursor-pointer" aria-label="Abrir alimentos">↗</button>
+                <button data-tab-jump="Alimentos" class="arrow-btn w-6 h-6 rounded-full bg-[#141518] text-white flex items-center justify-center text-[10px] shrink-0 cursor-pointer" aria-label="Abrir alimentos">↗&#xFE0E;</button>
               </div>
               <div id="dashboard-top-energia" class="mt-1 flex flex-col gap-[2px] min-w-0" aria-live="polite">
                 <span class="text-[9px] text-gray-400">Cargando alimentos…</span>
@@ -2699,7 +2777,7 @@ html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11
                     <p class="text-[11px] text-gray-400 leading-tight mt-0.5">Por kg en catálogo</p>
                   </div>
                 </div>
-                <button data-tab-jump="Alimentos" class="arrow-btn w-7 h-7 rounded-full bg-[#141518] text-white flex items-center justify-center text-[11px] shrink-0 cursor-pointer">↗</button>
+                <button data-tab-jump="Alimentos" class="arrow-btn w-7 h-7 rounded-full bg-[#141518] text-white flex items-center justify-center text-[11px] shrink-0 cursor-pointer">↗&#xFE0E;</button>
               </div>
 
               <div class="flex items-end justify-between mt-3 pt-0.5">
@@ -2746,9 +2824,9 @@ html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11
               <span id="prog-session-len" class="metric-transition font-semibold text-white flex-1 text-center">Pearson</span>
             </div>
             <div class="reveal-item bg-[#191a1e] border border-white/[0.07] hover:border-white/20 transition rounded-2xl px-4 py-3.5 flex items-center text-[13px] flex-1" style="animation-delay: 0.65s;">
-              <span class="w-[154px] text-gray-300 font-medium shrink-0 text-center">Prot / Ener</span>
+              <span class="w-[154px] text-gray-300 font-medium shrink-0 text-center">Tipo de usuario</span>
               <span class="h-4 w-[1px] bg-white/20 shrink-0 mr-2"></span>
-              <span id="prog-ratio" class="metric-transition font-semibold text-white flex-1 text-center">0 / 0</span>
+              <span id="prog-ratio" class="metric-transition font-semibold text-white flex-1 text-center">—</span>
             </div>
             <div class="reveal-item bg-[#191a1e] border border-white/[0.07] hover:border-white/20 transition rounded-2xl px-4 py-3.5 flex items-center text-[13px] flex-1" style="animation-delay: 0.85s;">
               <span class="w-[154px] text-gray-300 font-medium shrink-0 text-center">Vigencia</span>
@@ -3105,12 +3183,12 @@ html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11
         <div class="card-light p-4 flex flex-col items-center justify-center text-center gap-1">
           <span class="text-[11.5px] text-gray-500">Boletas registradas</span>
           <span id="stat-ventas-count" class="text-[26px] font-bold text-gray-900">0</span>
-          <span class="w-9 h-9 rounded-full bg-gray-100 text-gray-800 flex items-center justify-center text-xs font-bold">◷</span>
+          <span class="w-9 h-9 rounded-full bg-gray-100 text-gray-800 flex items-center justify-center text-xs font-bold">◷&#xFE0E;</span>
         </div>
         <div class="card-light p-4 flex flex-col items-center justify-center text-center gap-1">
           <span class="text-[11.5px] text-gray-500">Boletas Anuladas</span>
           <span id="stat-ventas-anuladas-count" class="text-[26px] font-bold text-gray-900">0</span>
-          <span class="w-9 h-9 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center text-xs font-bold">↶</span>
+          <span class="w-9 h-9 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center text-xs font-bold">↶&#xFE0E;</span>
         </div>
       </div>
 
@@ -3166,7 +3244,7 @@ html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11
             <h3 id="yaan-sorteo-titulo">Podio de Sorteo (Top 3 Ganadores)</h3>
             <p id="yaan-sorteo-sub">Mayores compradores acumulados de todas las cuentas.</p>
           </div>
-          <button type="button" id="btn-sorteo-actualizar" class="yaan-sorteo-btn">↻ Actualizar</button>
+          <button type="button" id="btn-sorteo-actualizar" class="yaan-sorteo-btn">↻&#xFE0E; Actualizar</button>
         </div>
         <div class="yaan-sorteo-body">
           <div class="yaan-sorteo-scroll">
@@ -3221,7 +3299,7 @@ html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11
               </div>
               <div class="flex items-center gap-2">
                 <span id="badge-total-cuentas" class="yaan-accounts-total">0 cuentas</span>
-                <button type="button" class="yaan-accounts-refresh" onclick="renderizarCuentas()" title="Actualizar listado" aria-label="Actualizar listado">↻</button>
+                <button type="button" class="yaan-accounts-refresh" onclick="renderizarCuentas()" title="Actualizar listado" aria-label="Actualizar listado">↻&#xFE0E;</button>
               </div>
             </div>
             <div class="yaan-accounts-summary">
@@ -4155,9 +4233,9 @@ html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11
     }
 
     function playHeaderTyping(summaryText = "base activa", tabTitle = "Panel principal") {
-      const fullSub = `YAAN PC listo · ${summaryText}.`;
-      const boldStart = fullSub.indexOf(summaryText);
-      const boldEnd = boldStart + summaryText.length - 1;
+      const fullSub = "YAAN PC · te da la bienvenida.";
+      const boldStart = fullSub.indexOf("te da la bienvenida");
+      const boldEnd = boldStart + "te da la bienvenida".length - 1;
       typeByLetter(document.getElementById("dashboard-title"), tabTitle, 0.08, 0.065);
       typeByLetter(document.getElementById("dashboard-subtitle"), fullSub, 0.65, 0.025, [boldStart, boldEnd]);
     }
@@ -4368,7 +4446,7 @@ html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11
     function obtenerTextoVigenciaCuenta() {
       const usuario = localStorage.getItem(STORAGE_KEYS.ACTIVE_USER) || "Admin";
       const rol = (localStorage.getItem(STORAGE_KEYS.ACTIVE_ROLE) || "ADMIN").toUpperCase();
-      if (rol === "ADMIN" || rol === "PERMANENTE") return "Permanente";
+      if (rol === "ADMIN" || rol === "PERMANENTE") return "Sin vencimiento";
 
       const cuentas = obtenerCuentas();
       const cta = cuentas.find(c => String(c.user || "").toLowerCase() === usuario.toLowerCase());
@@ -4380,7 +4458,7 @@ html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11
       const horas = String(Math.floor((totalSeg % 86400) / 3600)).padStart(2, "0");
       const mins = String(Math.floor((totalSeg % 3600) / 60)).padStart(2, "0");
       const segs = String(totalSeg % 60).padStart(2, "0");
-      return `${dias} ${dias === 1 ? "dia" : "dias"} ${horas}:${mins}:${segs}`;
+      return `${dias} ${dias === 1 ? "día" : "días"} ${horas}:${mins}:${segs}`;
     }
 
     /* =========================================================
@@ -4732,7 +4810,7 @@ html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11
       if (isInitial) {
         playHeaderTyping(resumenTexto, "Panel principal");
       } else {
-        document.getElementById("dashboard-subtitle").textContent = `YAAN PC listo · ${resumenTexto}.`;
+        document.getElementById("dashboard-subtitle").textContent = "YAAN PC · te da la bienvenida.";
       }
 
       animateNumber(document.getElementById("session-passed-num"), 0, ventasMes.length, 650, 0);
@@ -4792,7 +4870,11 @@ html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11
       }
       document.getElementById("sleep-sub").textContent = `${proteicosCount} altos en proteína`;
       document.getElementById("stress-sub").textContent = `${ventasMes.length} en mes actual`;
-      document.getElementById("prog-ratio").textContent = `${proteicosCount} / ${energeticosCount}`;
+      {
+        const _rolEtq = String(localStorage.getItem(STORAGE_KEYS.ACTIVE_ROLE) || "ADMIN").toUpperCase();
+        const _mapaRol = { ADMIN: "Admin", USER: "User", VIP: "VIP", PERMANENTE: "Permanente" };
+        document.getElementById("prog-ratio").textContent = _mapaRol[_rolEtq] || _rolEtq;
+      }
       const progRecEl = document.getElementById("prog-rec-focus");
       if (progRecEl) {
         progRecEl.textContent = obtenerTextoVigenciaCuenta();
@@ -5496,7 +5578,7 @@ html body:not(#t1):not(#t2) #yaan-sorteo-card .yaan-sorteo-head p { font-size:11
             .meta { font-size: 13px; line-height: 1.6; margin-bottom: 16px; background: #f8f9fb; padding: 12px 16px; border-radius: 10px; }
             table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
             th { background: #141518; color: #fff; padding: 9px 8px; text-align: left; }
-            th.num, td.num { text-align: right; }
+            th.num, td.num { text-align: center; }
             td { border-bottom: 1px solid #e5e7eb; padding: 8px; }
             tr.total-row td { background: #fdede6; font-weight: 700; border-top: 2px solid #141518; }
           
@@ -6772,6 +6854,8 @@ window.renderRanking();
     return `${limpio}@yaanpc.local`;
   };
 
+  window.__yaanCfg = { URL: SUPABASE_URL, KEY: SUPABASE_KEY, claveNube: claveNube, correoDeUsuario: correoDeUsuario };
+
   let sesionActual = null;
   let perfilActual = null;
 
@@ -6799,7 +6883,8 @@ window.renderRanking();
     const { data: movs } = await sb.from("movimientos").select("*").order("creado_el", { ascending: false });
     if (Array.isArray(movs)) {
       const vigentes = [], anuladas = [];
-      movs.forEach(m => {
+      // Cada cuenta solo toma sus propios movimientos (aislamiento por usuario)
+      movs.filter(m => !m.user_id || m.user_id === session.user.id).forEach(m => {
         const item = Object.assign({}, m.datos, {
           sb_id: m.id,
           cliente: m.datos.cliente || m.usuario_nombre,
@@ -6808,14 +6893,22 @@ window.renderRanking();
         if (m.tipo === "anulacion" || item.estado === "ANULADA") anuladas.push(item);
         else if (m.tipo === "boleta") vigentes.push(item);
       });
-      localStorage.setItem("yaan_print_history_v1", JSON.stringify(vigentes));
-      localStorage.setItem("yaan_print_history_voided_v1", JSON.stringify(anuladas));
+      // Los movimientos solo siembran el historial una vez; luego manda el historial propio de la cuenta
+      const marcaSiembra = "yaan_movs_sembrado_v1::" + String(miPerfil ? miPerfil.usuario : session.user.id).toLowerCase();
+      if (!localStorage.getItem(marcaSiembra)) {
+        const vacio = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || "[]"); return !Array.isArray(v) || v.length === 0; } catch (_) { return true; } };
+        if (vacio("yaan_print_history_v1") && vigentes.length) localStorage.setItem("yaan_print_history_v1", JSON.stringify(vigentes));
+        if (vacio("yaan_print_history_voided_v1") && anuladas.length) localStorage.setItem("yaan_print_history_voided_v1", JSON.stringify(anuladas));
+        localStorage.setItem(marcaSiembra, "1");
+      }
     }
 
     if (typeof window.sincronizarPanelConDatosYaan === "function") window.sincronizarPanelConDatosYaan();
     if (typeof window.renderizarCuentas === "function") window.renderizarCuentas();
     if (typeof window.renderizarHistorialVentas === "function") window.renderizarHistorialVentas();
   }
+
+  window.__yaanSincronizar = sincronizarDesdeNube;
 
   function iniciarPresenciaEnVivo(usuario, rol) {
     const canal = sb.channel("yaan-online-room", { config: { presence: { key: usuario } } });
@@ -7721,6 +7814,221 @@ guia();
     var v = document.getElementById("view-cuentas");
     if (v && !v.classList.contains("hidden")) cargarTop3();
   }, 1800);
+})();
+</script>
+
+<script id="yaan-cuentas-js">
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function sb() { return window.__yaanSb; }
+  function cfg() { return window.__yaanCfg; }
+  function avisar(m) { try { if (typeof notificar === "function") notificar(m); else alert(m); } catch (_) {} }
+  function errSql(e) { return /PGRST202|schema cache|admin_cambiar_clave|admin_eliminar_cuenta|function/i.test(String((e && (e.message || e.code)) || "")); }
+
+  /* ---------- 1. Crear cuentas en la nube (ya no se borran solas) ---------- */
+  window.crearNuevaCuenta = async function (e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (typeof esAdminActivo === "function" && !esAdminActivo()) { avisar("Solo el ADMIN puede agregar o modificar cuentas."); return; }
+    if (!sb() || !cfg() || !window.supabase) { avisar("Sin conexión con la nube. Intenta de nuevo."); return; }
+    var form = e && e.target;
+    var user = ($("inp-nuevo-usuario").value || "").trim();
+    var pass = ($("inp-nueva-clave").value || "").trim();
+    var plan = typeof normalizarPlanCuenta === "function" ? normalizarPlanCuenta($("sel-nuevo-plan").value) : String($("sel-nuevo-plan").value || "USER").toUpperCase();
+    if (["USER", "VIP", "PERMANENTE"].indexOf(plan) < 0) plan = "USER";
+    if (!user || !pass) return;
+    if (pass.length < 3) { avisar("La clave debe tener al menos 3 caracteres."); return; }
+    var boton = form && form.querySelector('button[type="submit"]');
+    if (boton) boton.disabled = true;
+    try {
+      // Cliente auxiliar: crea al nuevo usuario sin cerrar la sesión del administrador
+      var aux = window.supabase.createClient(cfg().URL, cfg().KEY, {
+        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "yaan-aux-" + Date.now() }
+      });
+      var r = await aux.auth.signUp({ email: cfg().correoDeUsuario(user), password: cfg().claveNube(pass), options: { data: { usuario: user } } });
+      if (r.error) { avisar(/already|registered|exists/i.test(r.error.message) ? 'El usuario "' + user + '" ya existe.' : "No se pudo crear la cuenta: " + r.error.message); return; }
+      var nuevo = r.data && r.data.user;
+      if (!nuevo || (nuevo.identities && nuevo.identities.length === 0)) { avisar('El usuario "' + user + '" ya existe.'); return; }
+
+      var vence = plan === "PERMANENTE" ? null : new Date(Date.now() + (plan === "VIP" ? 30 : 3) * 86400000).toISOString();
+      var fijado = false;
+      for (var i = 0; i < 6 && !fijado; i++) {
+        var u = await sb().from("perfiles").update({ rol: plan, vence_el: vence }).eq("id", nuevo.id).select("id");
+        if (!u.error && u.data && u.data.length) { fijado = true; break; }
+        await new Promise(function (ok) { setTimeout(ok, 600); });
+      }
+      try { // si el nombre estaba marcado como eliminado, se limpia la marca
+        var lista = JSON.parse(localStorage.getItem("yaan_deleted_accounts_v1") || "[]");
+        localStorage.setItem("yaan_deleted_accounts_v1", JSON.stringify((Array.isArray(lista) ? lista : []).filter(function (v) { return String(v).toLowerCase() !== user.toLowerCase(); })));
+      } catch (_) {}
+      if (form) form.reset();
+      if (window.__yaanSincronizar) await window.__yaanSincronizar();
+      avisar(fijado ? 'Cuenta "' + user + '" (' + plan + ') creada.' : 'Cuenta "' + user + '" creada, pero cambia su plan desde la lista.');
+    } catch (err) {
+      console.warn("[YAAN cuentas]", err);
+      avisar("No se pudo crear la cuenta. Intenta de nuevo.");
+    } finally { if (boton) boton.disabled = false; }
+  };
+
+  /* ---------- 2. Eliminar cuentas también en la nube ---------- */
+  var eliminarLocal = window.eliminarCuenta;
+  window.eliminarCuenta = async function (index) {
+    if (typeof esAdminActivo === "function" && !esAdminActivo()) { avisar("Solo el ADMIN puede eliminar cuentas."); return; }
+    var cuentas = typeof obtenerCuentas === "function" ? obtenerCuentas() : [];
+    var cta = cuentas[index];
+    if (!cta) return;
+    if (!cta.id || !sb()) { if (eliminarLocal) eliminarLocal(index); return; }
+    try {
+      var ses = (await sb().auth.getSession()).data.session;
+      if (ses && ses.user.id === cta.id) { avisar("No puedes eliminar tu propia cuenta de administrador."); return; }
+    } catch (_) {}
+    if (!confirm('¿Seguro que deseas eliminar la cuenta "' + cta.user + '"? Se borrarán también sus datos.')) return;
+    var r = await sb().rpc("admin_eliminar_cuenta", { p_user: cta.id });
+    if (r.error) { avisar(errSql(r.error) ? "Falta ejecutar el SQL actualizado en Supabase." : "No se pudo eliminar: " + r.error.message); return; }
+    try {
+      var local = JSON.parse(localStorage.getItem("yaan_accounts_db") || "[]").filter(function (c) { return c.id !== cta.id; });
+      localStorage.setItem("yaan_accounts_db", JSON.stringify(local));
+    } catch (_) {}
+    if (window.__yaanSincronizar) await window.__yaanSincronizar();
+    if (typeof renderizarCuentas === "function") renderizarCuentas();
+    avisar('Cuenta "' + cta.user + '" eliminada.');
+  };
+
+  /* ---------- 3. Restablecer claves (solo admin) ---------- */
+  function agregarBloquesClave() {
+    var cuentas = typeof obtenerCuentas === "function" ? obtenerCuentas() : [];
+    document.querySelectorAll("#body-cuentas .yaan-account-card").forEach(function (card) {
+      if (card.querySelector(".yaan-clave-box")) return;
+      var nombre = ((card.querySelector(".yaan-account-user") || {}).textContent || "").trim().toLowerCase();
+      var cta = cuentas.filter(function (c) { return String(c.user || "").trim().toLowerCase() === nombre; })[0];
+      if (!cta || !cta.id) return;
+      var box = document.createElement("div");
+      box.className = "yaan-clave-box";
+      box.innerHTML = '<label>Nueva clave de acceso</label>' +
+        '<div class="yaan-clave-row"><input type="text" class="yaan-input" placeholder="Escribe la nueva clave" autocomplete="off" maxlength="60" />' +
+        '<button type="button" class="yaan-clave-guardar">Guardar</button></div>' +
+        '<div class="yaan-clave-nota">Las claves se guardan cifradas y no se pueden mostrar; aquí asignas una nueva si la olvidó.</div>';
+      var inp = box.querySelector("input"), btn = box.querySelector("button");
+      async function guardar() {
+        var v = inp.value.trim();
+        if (v.length < 3) { avisar("La clave debe tener al menos 3 caracteres."); return; }
+        btn.disabled = true;
+        try {
+          var r = await sb().rpc("admin_cambiar_clave", { p_user: cta.id, p_clave: cfg().claveNube(v) });
+          if (r.error) { avisar(errSql(r.error) ? "Falta ejecutar el SQL actualizado en Supabase." : "No se pudo cambiar la clave: " + r.error.message); }
+          else { inp.value = ""; avisar('Clave de "' + cta.user + '" actualizada.'); }
+        } finally { btn.disabled = false; }
+      }
+      btn.addEventListener("click", guardar);
+      inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); guardar(); } });
+      card.appendChild(box);
+    });
+  }
+  var renderOriginal = window.renderizarCuentas;
+  if (typeof renderOriginal === "function") {
+    window.renderizarCuentas = function () {
+      var activo = document.activeElement;
+      if (activo && activo.closest && activo.closest("#body-cuentas .yaan-clave-box")) return; // no borrar lo que se está escribiendo
+      var r = renderOriginal.apply(this, arguments);
+      try { agregarBloquesClave(); } catch (e) { console.warn(e); }
+      return r;
+    };
+    try { window.renderizarCuentas(); } catch (_) {}
+  }
+
+  /* ---------- 4. Sugerencias de clientes + Enter para generar la boleta ---------- */
+  function sinTildes(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase(); }
+  function nombresRegistrados() {
+    var cuenta = {}, nombres = [];
+    ["yaan_print_history_v1", "yaan_print_history_voided_v1"].forEach(function (k) {
+      try { (JSON.parse(localStorage.getItem(k) || "[]") || []).forEach(function (v) {
+        var n = String((v && v.cliente) || "").trim().toUpperCase().replace(/\s+/g, " ");
+        if (!n || n === "CLIENTE") return;
+        if (!cuenta[n]) { cuenta[n] = 0; nombres.push(n); }
+        cuenta[n]++;
+      }); } catch (_) {}
+    });
+    nombres.sort(function (a, b) { return cuenta[b] - cuenta[a] || a.localeCompare(b, "es"); });
+    return nombres.map(function (n) { return { n: n, c: cuenta[n] }; });
+  }
+  function coincide(nombre, q) {
+    var palabras = sinTildes(nombre).split(" "), toks = sinTildes(q).trim().split(/\s+/).filter(Boolean);
+    return toks.length > 0 && toks.every(function (t) { return palabras.some(function (p) { return p.indexOf(t) === 0; }); });
+  }
+  var inp = $("inp-cliente-boleta");
+  if (inp && !inp.dataset.yaanSug) {
+    inp.dataset.yaanSug = "1";
+    var wrap = document.createElement("div");
+    wrap.className = "yaan-sug-wrap";
+    inp.parentNode.insertBefore(wrap, inp);
+    wrap.appendChild(inp);
+    var lista = document.createElement("div");
+    lista.className = "yaan-sug-lista";
+    lista.setAttribute("role", "listbox");
+    wrap.appendChild(lista);
+    var ayuda = document.createElement("div");
+    ayuda.className = "yaan-sug-ayuda";
+    ayuda.textContent = "Escribe las iniciales para elegir un cliente registrado · Enter para generar la boleta.";
+    wrap.parentNode.insertBefore(ayuda, wrap.nextSibling);
+    inp.setAttribute("autocomplete", "off");
+    var items = [], sel = -1, ultimoEnter = 0;
+    function cerrar() { lista.classList.remove("on"); lista.innerHTML = ""; items = []; sel = -1; }
+    function marcar() { Array.prototype.forEach.call(lista.children, function (b, i) { b.classList.toggle("act", i === sel); if (i === sel) b.scrollIntoView({ block: "nearest" }); }); }
+    function elegir(nombre) { inp.value = nombre; cerrar(); inp.focus(); }
+    function resaltar(nombre, q) {
+      var t = sinTildes(q).trim().split(/\s+/).filter(Boolean)[0] || "";
+      var base = sinTildes(nombre), i = t ? base.indexOf(t) : -1;
+      var frag = document.createDocumentFragment();
+      if (i < 0) { frag.appendChild(document.createTextNode(nombre)); return frag; }
+      frag.appendChild(document.createTextNode(nombre.slice(0, i)));
+      var m = document.createElement("mark"); m.textContent = nombre.slice(i, i + t.length); frag.appendChild(m);
+      frag.appendChild(document.createTextNode(nombre.slice(i + t.length)));
+      return frag;
+    }
+    function mostrar() {
+      var q = inp.value.trim();
+      cerrar();
+      if (!q) return;
+      var res = nombresRegistrados().filter(function (x) { return coincide(x.n, q) && sinTildes(x.n) !== sinTildes(q); }).slice(0, 6);
+      if (!res.length) return;
+      res.forEach(function (x) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "yaan-sug-item"; b.setAttribute("role", "option");
+        var s1 = document.createElement("span"); s1.appendChild(resaltar(x.n, q));
+        var s2 = document.createElement("small"); s2.textContent = x.c + (x.c === 1 ? " boleta" : " boletas");
+        b.appendChild(s1); b.appendChild(s2);
+        b.addEventListener("mousedown", function (ev) { ev.preventDefault(); elegir(x.n); });
+        lista.appendChild(b);
+      });
+      items = res; lista.classList.add("on");
+    }
+    inp.addEventListener("input", mostrar);
+    inp.addEventListener("blur", function () { setTimeout(cerrar, 120); });
+    inp.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowDown" && items.length) { ev.preventDefault(); sel = (sel + 1) % items.length; marcar(); }
+      else if (ev.key === "ArrowUp" && items.length) { ev.preventDefault(); sel = (sel - 1 + items.length) % items.length; marcar(); }
+      else if (ev.key === "Escape" && items.length) { ev.stopPropagation(); cerrar(); }
+      else if (ev.key === "Enter") {
+        ev.preventDefault();
+        if (sel >= 0 && items[sel]) { elegir(items[sel].n); return; }
+        var ahora = Date.now();
+        if (ahora - ultimoEnter < 800) return;   // evita generar dos boletas
+        ultimoEnter = ahora;
+        cerrar();
+        if (typeof window.confirmarClienteImpresion === "function") window.confirmarClienteImpresion();
+      }
+    });
+  }
+
+  /* ---------- 5. Vigencia con cuenta regresiva en vivo ---------- */
+  function tic() {
+    var el = $("prog-rec-focus"), g = $("program-grid");
+    if (!el || typeof obtenerTextoVigenciaCuenta !== "function") return;
+    if (g && g.style.display === "none") return;
+    try { el.textContent = obtenerTextoVigenciaCuenta(); } catch (_) {}
+  }
+  setInterval(tic, 1000);
+  tic();
 })();
 </script>
 
